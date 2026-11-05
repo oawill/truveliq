@@ -22,9 +22,11 @@ export async function HeroImage() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-y-0 right-[26%] hidden lg:block"
+      className="pointer-events-none absolute inset-y-0 hidden lg:block"
       style={{
         aspectRatio: String(ratio),
+        // Sit left of the classification legend (max-w-sm = 24rem) so the face is never covered.
+        right: "calc(max((100% - 80rem) / 2, 0px) + 1.5rem + 20rem)",
         WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 80%, transparent 100%)",
         WebkitMaskComposite: "source-in",
         maskImage: "linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 80%, transparent 100%)",
