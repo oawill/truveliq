@@ -19,7 +19,7 @@ export default function AlertDetail() {
     <Screen>
       <AlertCard alert={a} detail />
       {a.matched_supplement_slugs.map((s) => <Button key={s} title={`View supplement: ${s}`} variant="secondary" onPress={() => router.push(`/supplements/${s}`)} />)}
-      <Notice>TRUVEXA reports what official authorities published. It does not confirm whether the product you own is affected.</Notice>
+      <Notice>Truveliq reports what official authorities published. It does not confirm whether the product you own is affected.</Notice>
     </Screen>
   );
 }

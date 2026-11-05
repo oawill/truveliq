@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { Button } from "@truvexa/ui";
+import { CommunityExperiences, SupplementResearch, WatchAlerts } from "@/components/home-sections";
 import { HeroUrlForm } from "@/components/url-form";
 import { SampleReport } from "@/components/sample-report";
-import { ClassificationLegend, CommunityHome, EvidenceStrip, Features, FinalCta, HowItWorks, PlatformsStrip } from "@/components/landing";
+import { ClassificationLegend, EvidenceStrip, Features, FinalCta, HowItWorks, PlatformsStrip } from "@/components/landing";
 
 export const metadata: Metadata = {
-  title: { absolute: "TRUVEXA — Question the Claim. Trust the Evidence." },
+  title: { absolute: "Truveliq | AI Health Claim Checker & Evidence Research" },
   alternates: { canonical: "/" },
 };
+
+// Sections fetch public API data on the server; refresh at most once a minute.
+export const revalidate = 60;
 
 export default function HomePage() {
   return (
@@ -26,7 +30,7 @@ export default function HomePage() {
               Question the Claim.<br />Trust the <span className="text-emerald-600">Evidence.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-navy-700">
-              Seen a health claim on YouTube, TikTok, Instagram, or Facebook? Paste the link and let TRUVEXA investigate the claims, examine the scientific evidence, and explain what is supported, misleading, or potentially harmful.
+              Analyze health claims from YouTube, TikTok, Instagram, and beyond. Explore scientific research, investigate supplement claims, check medical credentials, and learn from real community experiences.
             </p>
             <HeroUrlForm />
             <div className="mt-4">
@@ -38,10 +42,12 @@ export default function HomePage() {
         </div>
       </section>
       <EvidenceStrip />
+      <SupplementResearch />
+      <CommunityExperiences />
+      <WatchAlerts />
       <HowItWorks />
       <Features />
       <ClassificationLegend />
-      <CommunityHome />
       <FinalCta />
     </>
   );

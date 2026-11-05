@@ -39,7 +39,7 @@ export default function ReportScreen() {
   const share = () => act("share", async () => {
     const { share_token } = await api.shareReport(id);
     const link = `${SITE_URL}/shared/${share_token}`;
-    await Share.share(RNPlatform.OS === "ios" ? { url: link, message: "TRUVEXA evidence report" } : { message: `TRUVEXA evidence report: ${link}` });
+    await Share.share(RNPlatform.OS === "ios" ? { url: link, message: "Truveliq evidence report" } : { message: `Truveliq evidence report: ${link}` });
     setInfo("This report now has a public link. Anyone with it can view the report.");
   });
   const pdf = () => act("pdf", async () => {
@@ -47,7 +47,7 @@ export default function ReportScreen() {
     if (RNPlatform.OS === "web") { await Print.printAsync({ html: reportToHtml(report) }); return; }
     const { uri } = await Print.printToFileAsync({ html: reportToHtml(report) });
     if (!(await Sharing.isAvailableAsync())) throw new Error("Sharing is not available on this device.");
-    await Sharing.shareAsync(uri, { mimeType: "application/pdf", dialogTitle: "TRUVEXA report", UTI: "com.adobe.pdf" });
+    await Sharing.shareAsync(uri, { mimeType: "application/pdf", dialogTitle: "Truveliq report", UTI: "com.adobe.pdf" });
   });
 
   if (!report) return <Screen>{error ? (<><Notice tone="error">{error}</Notice><Button title="Retry" onPress={load} /></>) : <Loading label="Loading report" />}</Screen>;

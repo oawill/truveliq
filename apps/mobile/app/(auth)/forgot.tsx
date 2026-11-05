@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Button, Input, Notice, Screen, Text } from "../../src/ui";
+import { Logo, Button, Input, Notice, Screen, Text } from "../../src/ui";
 import { useAuth } from "../../src/lib/auth";
 import { errMsg } from "../../src/lib/format";
 
@@ -17,6 +17,7 @@ export default function Forgot() {
   }
   return (
     <Screen keyboard>
+      <Logo size={36} />
       <Text variant="title">Reset your password</Text>
       <Text muted>Enter your account email and we will send a reset link.</Text>
       <Input label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />

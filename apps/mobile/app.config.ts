@@ -1,9 +1,12 @@
 import type { ExpoConfig } from "expo/config";
 
 const config: ExpoConfig = {
-  name: "TRUVEXA",
+  name: "Truveliq",
+  // slug, bundle identifier and Android package intentionally keep the original "truvexa" name (see README: EAS/Expo project linkage, installed builds, push config).
   slug: "truvexa",
-  scheme: "truvexa",
+  // "truveliq" is primary; "truvexa" stays so existing truvexa://check?url= links keep working.
+  scheme: ["truveliq", "truvexa"],
+  icon: "./assets/icon.png",
   version: "0.1.0",
   orientation: "portrait",
   userInterfaceStyle: "light",
@@ -11,19 +14,25 @@ const config: ExpoConfig = {
     bundleIdentifier: "com.cicerah.truvexa",
     supportsTablet: true,
     infoPlist: {
-      NSPhotoLibraryUsageDescription: "TRUVEXA uses a photo you choose to read a supplement label. It is optional.",
-      NSCameraUsageDescription: "TRUVEXA can photograph a supplement label so the ingredients can be read. It is optional.",
+      NSPhotoLibraryUsageDescription: "Truveliq uses a photo you choose to read a supplement label. It is optional.",
+      NSCameraUsageDescription: "Truveliq can photograph a supplement label so the ingredients can be read. It is optional.",
     },
   },
   android: {
     package: "com.cicerah.truvexa",
+    adaptiveIcon: {
+      foregroundImage: "./assets/adaptive-foreground.png",
+      monochromeImage: "./assets/adaptive-monochrome.png",
+      backgroundColor: "#0B1F3B",
+    },
   },
-  web: { bundler: "metro", output: "single" },
+  web: { bundler: "metro", output: "single", favicon: "./assets/favicon.png" },
   plugins: [
     "expo-router",
     "expo-secure-store",
     "expo-sharing",
     "expo-font",
+    ["expo-splash-screen", { image: "./assets/splash-icon.png", backgroundColor: "#FFFFFF", imageWidth: 200, resizeMode: "contain" }],
     "expo-image-picker",
     ["expo-notifications", { color: "#0F8F7E" }],
   ],

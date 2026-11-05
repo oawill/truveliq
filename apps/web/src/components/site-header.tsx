@@ -11,11 +11,13 @@ import { signOut, useSessionEmail } from "@/lib/auth";
 const NAV = [
   { href: "/", label: "Home" },
   { href: "/#how-it-works", label: "How It Works" },
-  { href: "/#features", label: "Features" },
-  { href: "/evidence", label: "Evidence Sources" },
+  { href: "/supplements", label: "Supplements" },
   { href: "/community", label: "Community" },
+  { href: "/evidence-watch", label: "Evidence Watch" },
+  { href: "/evidence", label: "Evidence Sources" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/search", label: "Search" },
 ];
 
 export function SiteHeader() {
@@ -47,23 +49,23 @@ export function SiteHeader() {
     <header className="no-print sticky top-0 z-40 border-b border-navy-100 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               aria-current={pathname === n.href ? "page" : undefined}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-navy-800 hover:bg-navy-50 hover:text-teal-800 aria-[current=page]:text-teal-800"
+              className="rounded-lg px-2.5 py-2 text-sm font-medium text-navy-800 hover:bg-navy-50 hover:text-teal-800 aria-[current=page]:text-teal-800"
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex"><NotificationBell />{authButtons}</div>
-        <span className="ml-auto lg:hidden"><NotificationBell /></span>
+        <div className="hidden items-center gap-2 xl:flex"><NotificationBell />{authButtons}</div>
+        <span className="ml-auto xl:hidden"><NotificationBell /></span>
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy-900 hover:bg-navy-50 lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy-900 hover:bg-navy-50 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -73,7 +75,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <div id="mobile-nav" className="border-t border-navy-100 bg-white px-4 pb-4 lg:hidden">
+        <div id="mobile-nav" className="border-t border-navy-100 bg-white px-4 pb-4 xl:hidden">
           <nav aria-label="Mobile primary" className="flex flex-col py-2">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-medium text-navy-800 hover:bg-navy-50">

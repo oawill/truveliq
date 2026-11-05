@@ -26,7 +26,7 @@ export default function Community() {
   return (
     <Screen>
       <Text variant="title">Community</Text>
-      <Notice>Personal stories are not evidence. TRUVEXA shows them alongside what independent research says.</Notice>
+      <Notice>Personal stories are not evidence. Truveliq shows them alongside what independent research says.</Notice>
       <Item icon="leaf" title="Explore supplements" body="Search supplements, research evidence, and safety notes." href="/supplements" />
       <Item icon="people" title="Community experiences" body="Read published personal stories, clearly labeled." href="/feed" />
       <Item icon="create" title="Share my experience" body="Add your own story, anonymously if you like." href="/share" />

@@ -62,7 +62,7 @@ export default function Safety() {
             </Pressable>
           ))}
           <Notice>{res.guidance.disclaimer}</Notice>
-          <Text variant="caption" muted>This is a community report, not an official regulatory report, and TRUVEXA does not infer that the supplement caused the reaction.</Text>
+          <Text variant="caption" muted>This is a community report, not an official regulatory report, and Truveliq does not infer that the supplement caused the reaction.</Text>
         </Card>
       )}
       <Section title="Research literacy">

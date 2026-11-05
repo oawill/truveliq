@@ -41,7 +41,9 @@ class ResendEmail(EmailProvider):
     """Resend over HTTP. Configured only when RESEND_API_KEY and EMAIL_FROM are set."""
 
     def __init__(self, s: Settings):
-        self.key, self.sender = s.resend_api_key, s.email_from
+        self.key = s.resend_api_key
+        # display name "Truveliq" on the configured address; an EMAIL_FROM that already has a display name is left alone
+        self.sender = s.email_from if (not s.email_from or "<" in s.email_from) else f"Truveliq <{s.email_from}>"
 
     @property
     def configured(self) -> bool:

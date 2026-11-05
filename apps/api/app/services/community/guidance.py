@@ -6,14 +6,14 @@ from typing import Optional
 from ...community_models import ReportingOption, SafetyGuidance
 
 DISCLAIMER = (
-    "A report made on TRUVEXA is a community note, not an official regulatory report, and is not sent to any regulator. "
-    "TRUVEXA does not determine or imply that a supplement caused any reaction. To have a reaction formally recorded, use an official channel above."
+    "A report made on Truveliq is a community note, not an official regulatory report, and is not sent to any regulator. "
+    "Truveliq does not determine or imply that a supplement caused any reaction. To have a reaction formally recorded, use an official channel above."
 )
 URGENT = (
     "If you or someone else may be in danger or has severe symptoms, contact your local emergency number or go to the nearest emergency department now. "
     "Do not wait for an online report."
 )
-GENERAL = "If you are worried about a reaction, contact a healthcare professional, pharmacist or poison centre. TRUVEXA cannot give medical advice."
+GENERAL = "If you are worried about a reaction, contact a healthcare professional, pharmacist or poison centre. Truveliq cannot give medical advice."
 
 _OPTIONS = {
     "US": ("911", [
@@ -29,7 +29,7 @@ _OPTIONS = {
 }
 _GENERIC = [ReportingOption(
     name="Your national medicines regulator or pharmacovigilance centre", url="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance",
-    note="TRUVEXA has no country-specific channel for this location. Search for your national regulator's reporting page; this link is a general WHO reference and may change.")]
+    note="Truveliq has no country-specific channel for this location. Search for your national regulator's reporting page; this link is a general WHO reference and may change.")]
 
 
 def guidance_for(country: Optional[str], severity: Optional[str] = None) -> SafetyGuidance:

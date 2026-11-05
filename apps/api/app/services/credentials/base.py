@@ -36,7 +36,7 @@ class UnavailableRegisterAdapter(RegisterAdapter):
 
     async def lookup(self, req: CredentialCheckRequest) -> AdapterResult:
         link = f" Please search the official register directly: {self.register_url}" if self.register_url else ""
-        return AdapterResult("source_unavailable", f"{self.reason} TRUVEXA did not check this register automatically, so no conclusion is drawn.{link}")
+        return AdapterResult("source_unavailable", f"{self.reason} Truveliq did not check this register automatically, so no conclusion is drawn.{link}")
 
 
 _BAD_WORDS = re.compile(r"\b(fake|fraud(ulent)?|impostor|imposter|quack|charlatan|scammer|bogus)\b", re.I)
@@ -64,7 +64,7 @@ class CredentialService:
             return a
         return UnavailableRegisterAdapter(
             country.upper(), f"No supported professional register for country '{country.upper()}'", None,
-            "TRUVEXA has no register adapter for this country yet.",
+            "Truveliq has no register adapter for this country yet.",
         )
 
     async def check(self, req: CredentialCheckRequest) -> CredentialCheckResponse:

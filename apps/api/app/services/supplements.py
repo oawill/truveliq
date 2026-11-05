@@ -59,8 +59,8 @@ class SupplementService:
     async def check(self, req: SupplementCheckRequest) -> SupplementReport:
         limitations = [
             "Evidence is retrieved from PubMed and openFDA at the time of the check and reviewed mainly from abstracts and reports.",
-            "Interaction notes are cautions to discuss with a clinician or pharmacist, not medical advice. TRUVEXA never advises starting, stopping or changing medication.",
-            "Supplement products vary by batch and manufacturer; TRUVEXA does not test products or verify label accuracy.",
+            "Interaction notes are cautions to discuss with a clinician or pharmacist, not medical advice. Truveliq never advises starting, stopping or changing medication.",
+            "Supplement products vary by batch and manufacturer; Truveliq does not test products or verify label accuracy.",
         ]
         ingredients = parse_ingredients(req.ingredients)
         label_claims: List[str] = []
@@ -160,7 +160,7 @@ class SupplementService:
                 pops = {c: cits[c].population for c in cited}
                 cls, note = safety.enforce_classification(e.classification, cited, evals, pops, len(cits), not cits and bool(failed))
                 harm = e.harm_level if safety.harm_rank(e.harm_level) >= safety.harm_rank(floor) else floor
-                expl = (safety.sanitize_text(e.explanation) or "") + (f" [TRUVEXA note: {note}]" if note else "")
+                expl = (safety.sanitize_text(e.explanation) or "") + (f" [Truveliq note: {note}]" if note else "")
                 assessments.append(SupplementBenefitAssessment(claim_text=b, classification=cls, explanation=expl, harm_level=harm, citation_ids=cited))  # type: ignore[arg-type]
             else:
                 assessments.append(SupplementBenefitAssessment(

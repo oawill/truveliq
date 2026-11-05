@@ -10,7 +10,7 @@ from ..store.base import Store
 
 SAFETY_WORDS = re.compile(r"\b(adverse|toxicity|toxic|hepatotox\w*|liver injury|safety|contraindicat\w*|interaction|overdose|poisoning|warning|harm)\b", re.I)
 STRONG_DESIGNS = ("systematic review", "meta-analysis", "randomized controlled trial")
-NEUTRAL = "This does not by itself change TRUVEXA's assessment."
+NEUTRAL = "This does not by itself change Truveliq's assessment."
 
 _UNDECLARED_DRUGS = ["sildenafil", "tadalafil", "vardenafil", "sibutramine", "phenolphthalein", "dexamethasone", "prednisone", "fluoxetine",
                      "metformin", "glibenclamide", "diclofenac", "ibuprofen", "lorcaserin", "yohimbine"]
@@ -72,9 +72,9 @@ def decide_change_type(title: str, abstract: Optional[str], study_type: Optional
     if SAFETY_WORDS.search(title):
         return "safety_updated", f"A new publication that discusses safety was published. A single report does not establish that a supplement is safe or unsafe; it is flagged for review. {NEUTRAL}"
     if any(d in st for d in STRONG_DESIGNS) and population in ("human", "mixed", "unknown") and (has_published_assessment or outcome_overlap):
-        return "requires_expert_review", f"A new {st or 'study'} was published on a topic TRUVEXA covers. It is flagged for expert review; {NEUTRAL[0].lower() + NEUTRAL[1:]}"
+        return "requires_expert_review", f"A new {st or 'study'} was published on a topic Truveliq covers. It is flagged for expert review; {NEUTRAL[0].lower() + NEUTRAL[1:]}"
     if outcome_overlap or followed_benefit:
-        return "potentially_relevant", f"A new study was published on a topic related to an outcome TRUVEXA covers. {NEUTRAL}"
+        return "potentially_relevant", f"A new study was published on a topic related to an outcome Truveliq covers. {NEUTRAL}"
     return "new_research", f"A new study was published. {NEUTRAL}"
 
 

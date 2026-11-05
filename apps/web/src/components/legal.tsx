@@ -1,10 +1,12 @@
 import { Notice, PageShell } from "./states";
+import { Logo } from "./logo";
 
 export type LegalSection = { id?: string; title: string; body: React.ReactNode };
 
 export function LegalPage({ title, updated, sections }: { title: string; updated: string; sections: LegalSection[] }) {
   return (
     <PageShell title={title} width="max-w-3xl">
+      <div className="mb-6"><Logo /></div>
       <Notice tone="warn" className="mb-8"><strong>Draft — pending legal review.</strong> This text is a good-faith draft and may change before launch. Last updated {updated}.</Notice>
       <div className="space-y-8">
         {sections.map((s) => (

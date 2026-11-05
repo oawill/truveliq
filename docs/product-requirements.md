@@ -1,10 +1,10 @@
-# TRUVEXA Web — Product Requirements (v0.1)
+# Truveliq Web — Product Requirements (v0.1)
 
-TRUVEXA (Cicerah Technologies Limited): "Question the Claim. Trust the Evidence." AI health-claim verification. This document covers the website in `apps/web`. API contract: `docs/api-contracts.md`; shared types: `packages/shared`.
+Truveliq (Cicerah Technologies Limited): "Question the Claim. Trust the Evidence." AI health-claim verification. This document covers the website in `apps/web`. API contract: `docs/api-contracts.md`; shared types: `packages/shared`.
 
 ## Principles (non-negotiable)
 - No universal "truth percentage". Each claim has an evidence classification (6 classes) and a SEPARATE potential-harm level.
-- Evidence sources are shown as plain text names, never logos, with the line "Referenced as public sources. TRUVEXA is not affiliated with, endorsed by, or partnered with these organizations."
+- Evidence sources are shown as plain text names, never logos, with the line "Referenced as public sources. Truveliq is not affiliated with, endorsed by, or partnered with these organizations."
 - Every report is labelled "AI-generated analysis" with its `analysis_version`; retracted reports show a prominent banner with the reviewer note; corrected claims show "Corrected by reviewer".
 - Credential `not_verified` is never described as fake; the caveat "absence of a record does not mean someone is not a doctor" is always visible.
 - No medical advice; never advise stopping medication. The landing-page sample report is hard-coded, labelled "Demonstration data — not a real analysis", and attributed to no real person or video.
@@ -81,3 +81,17 @@ Follow/Unfollow on supplement profiles (ingredient), on each evidence-by-outcome
 - Product follows are not offered separately (products have no slug); only ingredient-level follows from profiles, plus product follows chosen in the directory search.
 - Admin payload shapes for ingestion runs, deliveries and the alert-status body are best-guess; tables render generically. The assessment-review list is assumed to return `AssessmentVersion` rows.
 - Nothing was exercised against a live API (endpoints not available); only friendly error states and route availability were checked.
+
+
+---
+
+# Rebrand: Truveliq
+
+The product is now **Truveliq** (product name "Truveliq AI", company Cicerah Technologies Limited, tagline "Question the Claim. Trust the Evidence."). This was a brand migration only: routes, behaviour and API usage are unchanged.
+
+- Tokens: Tailwind preset carries the brand colours (navy #0B1F3B, teal #00A88E, emerald #16A34A, blue #2563EB, amber #F59E0B, red #DC2626, surface #F8FAFC, ink #0F172A). White text on #00A88E is only about 3:1, so buttons and small teal text use teal-700 (#007A68) or darker; the exact brand teal is used for large or decorative elements.
+- Assets from `/brand` are copied to `apps/web/public`; `Logo` renders the shield mark with a live-text wordmark (light and dark variants).
+- Home: hero, evidence-sources strip (plain text, no-affiliation statement), then server-fetched Supplement research, Community experiences and official safety alerts (short timeout; honest empty or error states), How Truveliq Works, features, classification legend. `/search` queries the supplement directory.
+- SEO: title "Truveliq | AI Health Claim Checker & Evidence Research", per-page "| Truveliq" titles, Open Graph and Twitter cards, canonical URLs, sitemap, robots, web manifest and JSON-LD (Organization, WebSite with SearchAction), all built from `NEXT_PUBLIC_SITE_URL`.
+- Intentionally unchanged internal identifiers: `@truvexa/*` package scopes, the `truvexa_dev` dev-session cookie, env var names, API paths.
+- Not built: Videos, Courses, "Popular topics" and "Trending claims" (no real features or content exist).

@@ -1,4 +1,4 @@
-"""Sources with no stable public API that TRUVEXA integrates. They are exposed as source-health
+"""Sources with no stable public API that Truveliq integrates. They are exposed as source-health
 entries and link-only references. They NEVER produce citation records (nothing is fetched)."""
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def default_link_only() -> List[LinkOnlySource]:
     return [
         LinkOnlySource("nih_ods", "NIH Office of Dietary Supplements (link-only)", "https://ods.od.nih.gov/",
                        "https://ods.od.nih.gov/Search.aspx?q={q}",
-                       "No stable public data API integrated; TRUVEXA links to ODS fact sheets but does not copy or cite them as retrieved records."),
+                       "No stable public data API integrated; Truveliq links to ODS fact sheets but does not copy or cite them as retrieved records."),
         LinkOnlySource("nccih", "NIH National Center for Complementary and Integrative Health (link-only)", "https://www.nccih.nih.gov/",
                        "https://www.nccih.nih.gov/search?q={q}",
                        "No stable public data API integrated; NCCIH pages are offered as reference links only, not retrieved records."),

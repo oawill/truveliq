@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Image, Switch, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
-import { TruvexaApiError, type DisclosureType, type DurationBucket, type ExperienceInput, type ExperienceOutcome, type MyExperience } from "@truvexa/shared";
+import { TruveliqApiError, type DisclosureType, type DurationBucket, type ExperienceInput, type ExperienceOutcome, type MyExperience } from "@truvexa/shared";
 import { Button, Chip, Input, Loading, Notice, Screen, Section, Text } from "../../src/ui";
 import { useAuth } from "../../src/lib/auth";
 import { CURE_SAFE_NOTE, DISCLOSURE_LABEL, DURATION_LABEL, DURATION_ORDER, OUTCOME_LABEL } from "../../src/lib/community";
@@ -84,8 +84,8 @@ export default function Share() {
     setBusy(true);
     try { setResult(editing ? await api.updateExperience(id!, body) : await api.createExperience(body)); }
     catch (e) {
-      if (e instanceof TruvexaApiError && e.code === "dangerous_advice") setDangerous(e.message);
-      else if (e instanceof TruvexaApiError && e.code === "duplicate") setError("You have already shared a very similar experience for this supplement.");
+      if (e instanceof TruveliqApiError && e.code === "dangerous_advice") setDangerous(e.message);
+      else if (e instanceof TruveliqApiError && e.code === "duplicate") setError("You have already shared a very similar experience for this supplement.");
       else setError(errMsg(e));
     } finally { setBusy(false); }
   }

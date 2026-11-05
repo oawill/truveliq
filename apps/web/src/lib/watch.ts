@@ -14,7 +14,7 @@ export const CATEGORY_LABEL: Record<NotificationCategory, string> = {
 };
 export const CATEGORY_ORDER = Object.keys(CATEGORY_LABEL) as NotificationCategory[];
 export const FREQ_LABEL: Record<DeliveryFrequency, string> = { immediate: "Immediately", daily: "Daily digest", weekly: "Weekly digest", off: "Off" };
-export const NEW_STUDY_NOTE = "A new study does not by itself change TRUVEXA’s assessment. Evidence is judged as a whole, and no single study proves or disproves that a supplement works.";
+export const NEW_STUDY_NOTE = "A new study does not by itself change Truveliq’s assessment. Evidence is judged as a whole, and no single study proves or disproves that a supplement works.";
 
 export function deepLink(l: Notification["deep_link"]): string {
   const ref = encodeURIComponent(l.ref);

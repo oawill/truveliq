@@ -2,7 +2,7 @@
 name = "truvexa-api"
 version = "0.1.0"
 requires-python = ">=3.9"
-description = "TRUVEXA backend API"
+description = "Truveliq backend API"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -97,7 +97,7 @@ class Settings:
         _load_env()
         origins = [o.strip() for o in _s("CORS_ORIGINS", "http://localhost:3000,http://localhost:8081").split(",") if o.strip()]
         return cls(
-            env=_s("TRUVEXA_ENV", "development").lower(),
+            env=(_s("TRUVELIQ_ENV") or _s("TRUVEXA_ENV", "development")).lower(),  # TRUVELIQ_ENV wins; TRUVEXA_ENV still supported
             supabase_url=_s("SUPABASE_URL").rstrip("/"),
             supabase_service_role_key=_s("SUPABASE_SERVICE_ROLE_KEY"),
             supabase_jwt_secret=_s("SUPABASE_JWT_SECRET"),
@@ -131,10 +131,10 @@ class Settings:
         """Return warnings; raise for unsafe production configuration."""
         warnings: List[str] = []
         if self.env not in ("development", "production", "test"):
-            warnings.append("TRUVEXA_ENV should be 'development' or 'production'.")
+            warnings.append("TRUVELIQ_ENV / TRUVEXA_ENV should be 'development' or 'production'.")
         if self.is_production:
             if not self.supabase_jwt_secret:
-                raise RuntimeError("SUPABASE_JWT_SECRET is required when TRUVEXA_ENV=production.")
+                raise RuntimeError("SUPABASE_JWT_SECRET is required when TRUVELIQ_ENV/TRUVEXA_ENV=production.")
             if not self.use_supabase:
                 raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required in production.")
         return warnings

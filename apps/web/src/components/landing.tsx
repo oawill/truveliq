@@ -26,13 +26,13 @@ export function EvidenceStrip() {
     <section aria-labelledby="evidence-strip" className="border-y border-navy-100 bg-navy-50/60">
       <div className="mx-auto max-w-7xl px-4 py-10 text-center sm:px-6 lg:px-8">
         <h2 id="evidence-strip" className="text-sm font-semibold uppercase tracking-wide text-navy-600">Evidence sources</h2>
-        <p className="mx-auto mt-2 max-w-2xl text-base text-navy-800">TRUVEXA references publications and records from public sources including:</p>
+        <p className="mx-auto mt-2 max-w-2xl text-base text-navy-800">Truveliq references publications and records from public sources including:</p>
         <ul className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-2 text-lg font-semibold text-navy-900">
           {names.map((n) => <li key={n}>{n}</li>)}
           <li className="text-navy-600">and others</li>
         </ul>
         <p className="mx-auto mt-5 max-w-2xl text-sm text-navy-700">
-          Referenced as public sources. TRUVEXA is not affiliated with, endorsed by, or partnered with these organizations.
+          Referenced as public sources. Truveliq is not affiliated with, endorsed by, or partnered with these organizations.
         </p>
       </div>
     </section>
@@ -41,14 +41,14 @@ export function EvidenceStrip() {
 
 const STEPS = [
   { icon: Link2, title: "Paste a link", body: "Share a YouTube, TikTok, Instagram, or Facebook link that makes health claims." },
-  { icon: ScanSearch, title: "We investigate", body: "TRUVEXA extracts the specific claims, retrieves published evidence, and checks any stated credentials." },
+  { icon: ScanSearch, title: "We investigate", body: "Truveliq extracts the specific claims, retrieves published evidence, and checks any stated credentials." },
   { icon: FileSearch, title: "Read the report", body: "See each claim classified, with a separate harm indicator, uncertainty, citations, and questions to ask a clinician." },
 ];
 
 export function HowItWorks() {
   return (
     <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-20 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h2 id="how-title" className="text-3xl font-bold tracking-tight text-navy-900">How it works</h2>
+      <h2 id="how-title" className="text-3xl font-bold tracking-tight text-navy-900">How Truveliq Works</h2>
       <p className="mt-2 max-w-2xl text-navy-700">Three steps from a confusing claim to a clear, evidence-based explanation.</p>
       <ol className="mt-8 grid gap-5 md:grid-cols-3">
         {STEPS.map((s, i) => (
@@ -134,23 +134,6 @@ export function FinalCta() {
           <Button asChild size="lg"><Link href="/signup">Get Started Free <ArrowRight className="h-4 w-4" aria-hidden /></Link></Button>
           <Button asChild size="lg" variant="outline"><Link href="/evidence">Read our methodology</Link></Button>
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function CommunityHome() {
-  return (
-    <section aria-labelledby="community-title" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="rounded-3xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-8 text-center sm:p-12">
-        <Users className="mx-auto h-8 w-8 text-teal-800" aria-hidden />
-        <h2 id="community-title" className="mt-3 text-3xl font-bold tracking-tight text-navy-900">Real People. Real Experiences. Real Research.</h2>
-        <p className="mx-auto mt-2 max-w-2xl text-lg text-navy-700">Discover what people report about supplements and explore what independent scientific research actually shows.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg"><Link href="/supplements">Explore Supplements</Link></Button>
-          <Button asChild size="lg" variant="outline"><Link href="/community/share">Share Your Experience</Link></Button>
-        </div>
-        <p className="mx-auto mt-4 max-w-xl text-xs text-navy-600">Personal stories are self-selected and are not evidence or medical advice.</p>
       </div>
     </section>
   );

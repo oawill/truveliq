@@ -7,7 +7,7 @@ export interface ClientOptions {
   getToken: () => Promise<string | null> | string | null;
 }
 
-export class TruvexaApiError extends Error {
+export class TruveliqApiError extends Error {
   constructor(public status: number, public code: string, message: string) {
     super(message);
   }
@@ -28,7 +28,7 @@ export function createClient(opts: ClientOptions) {
     if (!res.ok) {
       let code = "http_error", message = res.statusText;
       try { const j = (await res.json()) as T.ApiError; code = j.error.code; message = j.error.message; } catch {}
-      throw new TruvexaApiError(res.status, code, message);
+      throw new TruveliqApiError(res.status, code, message);
     }
     if (res.status === 204) return undefined as R;
     return (await res.json()) as R;
@@ -92,4 +92,7 @@ export function createClient(opts: ClientOptions) {
     evidenceSources: () => req<T.EvidenceSourceStatus[]>("GET", "/api/v1/evidence/sources"),
   };
 }
-export type TruvexaClient = ReturnType<typeof createClient>;
+export type TruveliqClient = ReturnType<typeof createClient>;
+/** Backward-compatible aliases for the pre-rebrand names. */
+export const TruvexaApiError = TruveliqApiError;
+export type TruvexaClient = TruveliqClient;

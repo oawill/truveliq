@@ -8,10 +8,11 @@ from ..config import Settings
 from ..evidence.rerank import tokens
 from ..store.base import In, Row, Store, new_id, now_iso
 from ..watch_models import CATEGORIES, CategoryPreference, WatchNotificationPreferences, default_preferences
+from . import emails
 from .channels import EmailProvider, ProviderResult, PushProvider
 
 PRIORITY = {c: i for i, c in enumerate(["official_safety_alert", "material_evidence_change", "followed_product_update", "new_research", "community_follow_up"])}
-LINKS = {"report": "/report/{r}", "supplement": "/supplements/{r}", "alert": "/evidence-watch/alerts/{r}", "update": "/evidence-watch/updates?highlight={r}", "experience": "/community/my-stories"}
+LINKS = emails.LINKS  # web deep-link paths (single source of truth in emails.py)
 
 
 def _now() -> datetime:
@@ -23,20 +24,8 @@ def backoff_seconds(attempt: int) -> int:
 
 
 def render_digest(items: List[Row], site_url: str, freq: str) -> Dict[str, str]:
-    """Group notifications; official safety alerts always come first."""
-    items = sorted(items, key=lambda n: (PRIORITY.get(n["category"], 9), n["created_at"]))
-    lines = [f"Your TRUVEXA {freq} evidence digest", ""]
-    cur = None
-    titles = {"official_safety_alert": "Official safety alerts", "material_evidence_change": "Assessment changes", "followed_product_update": "Updates on what you follow",
-              "new_research": "New research", "community_follow_up": "Community follow-ups"}
-    for n in items:
-        if n["category"] != cur:
-            cur = n["category"]
-            lines += ["", titles.get(cur, cur).upper()]
-        link = site_url + LINKS.get(n["deep_link"]["kind"], "/{r}").format(r=n["deep_link"]["ref"])
-        lines += [f"- {n['title']}", f"  {n['body']}", f"  {link}"]
-    lines += ["", "TRUVEXA is an educational tool, not medical advice. New research does not by itself change an assessment.", "Manage email preferences in the app."]
-    return {"subject": f"TRUVEXA {freq} digest: {len(items)} update(s)", "text": "\n".join(lines)}
+    """Group notifications; official safety alerts always come first. Returns subject, text and html."""
+    return emails.digest_email(items, site_url, freq, PRIORITY)
 
 
 class NotificationService:
@@ -114,7 +103,7 @@ class NotificationService:
                     title = ("Possible (unverified) match: " if unver else "Official safety notice: ") + a["title"]
                     body = (f"{a['authority']} published a notice that may relate to {self._name(slug)}. " + (
                         "The match is based on similar names only and is NOT confirmed; check the official notice and your product label. " if unver else
-                        "Check the official notice and your product label. ") + "TRUVEXA gives no medical advice.")
+                        "Check the official notice and your product label. ") + "Truveliq gives no medical advice.")
                     if self.emit(uid, "official_safety_alert", title, body, "alert", a["id"], f"alert:{a['id']}:{uid}"):
                         n["alerts"] += 1
             self.store.update("regulatory_safety_alerts", a["id"], {"notified": True})
@@ -180,7 +169,8 @@ class NotificationService:
                     self._mark(d, "failed", error="No email address on file.")
                     out["failed"] += 1
                     continue
-                r = await self.email.send(to, n["title"], f"{n['body']}\n\n{self.s.site_url}{LINKS[n['deep_link']['kind']].format(r=n['deep_link']['ref'])}")
+                msg = emails.notification_email(n, self.s.site_url)
+                r = await self.email.send(to, msg["subject"], msg["text"], msg["html"])
                 res = self._apply(d, r)
             else:
                 toks = [t for t in self.store.find("push_tokens", {"user_id": d["user_id"], "disabled_at": None})]
@@ -234,7 +224,7 @@ class NotificationService:
                 out["failed"] += len(ds)
                 continue
             msg = render_digest(notes, self.s.site_url, freq)
-            r = await self.email.send(to, msg["subject"], msg["text"])
+            r = await self.email.send(to, msg["subject"], msg["text"], msg["html"])
             for d in ds:
                 self._apply(d, r)
             if r.ok and r.provider_id:

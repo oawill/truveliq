@@ -1,4 +1,4 @@
-# TRUVEXA Evidence Watch (Phase 3)
+# Truveliq Evidence Watch (Phase 3)
 
 Evidence Watch monitors official sources for new research and safety notices about directory supplements, detects changes conservatively, and notifies people who follow them. It never changes a published assessment by itself and never claims a source is monitored unless a real run succeeded.
 

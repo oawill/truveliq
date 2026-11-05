@@ -4,7 +4,7 @@ import { ClassificationBadge, CLASS_DEFINITION } from "@/components/claim-badges
 import { EvidenceSources } from "@/components/evidence-sources";
 import { Notice, PageShell } from "@/components/states";
 
-export const metadata: Metadata = { title: "Evidence & Methodology", description: "How TRUVEXA analyzes health claims, and the public sources it references." };
+export const metadata: Metadata = { title: "Evidence & Methodology", description: "How Truveliq analyzes health claims, and the public sources it references." };
 
 const STAGES = [
   ["Ingesting", "We fetch the video’s details and, where the platform allows, its transcript. If we can’t, we ask you to paste one rather than guess."],
@@ -18,7 +18,7 @@ export default function Page() {
   const classes = Object.keys(CLASSIFICATION_LABEL) as Classification[];
   const harms = Object.keys(HARM_LABEL) as HarmLevel[];
   return (
-    <PageShell title="Evidence & methodology" width="max-w-4xl" intro="How TRUVEXA turns a video claim into a report, and where its limits are.">
+    <PageShell title="Evidence & methodology" width="max-w-4xl" intro="How Truveliq turns a video claim into a report, and where its limits are.">
       <div className="space-y-12">
         <section aria-labelledby="pipe"><h2 id="pipe" className="text-2xl font-bold text-navy-900">The pipeline</h2>
           <ol className="mt-4 space-y-3">{STAGES.map(([t, d], i) => <li key={t} className="rounded-xl border border-navy-100 bg-white p-4"><p className="font-semibold text-navy-900">{i + 1}. {t}</p><p className="mt-1 text-sm text-navy-800">{d}</p></li>)}</ol></section>
@@ -41,9 +41,9 @@ export default function Page() {
           </ul></section>
 
         <section aria-labelledby="src"><h2 id="src" className="text-2xl font-bold text-navy-900">Sources and live status</h2>
-          <p className="mt-2 text-sm text-navy-800">TRUVEXA references publications and records from public sources such as NIH, PubMed, WHO, FDA, Cochrane, and ClinicalTrials.gov. Live health of the connections TRUVEXA uses:</p>
+          <p className="mt-2 text-sm text-navy-800">Truveliq references publications and records from public sources such as NIH, PubMed, WHO, FDA, Cochrane, and ClinicalTrials.gov. Live health of the connections Truveliq uses:</p>
           <div className="mt-4"><EvidenceSources /></div>
-          <Notice className="mt-4">Referenced as public sources. TRUVEXA is not affiliated with, endorsed by, or partnered with these organizations.</Notice></section>
+          <Notice className="mt-4">Referenced as public sources. Truveliq is not affiliated with, endorsed by, or partnered with these organizations.</Notice></section>
       </div>
     </PageShell>
   );

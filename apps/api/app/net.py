@@ -35,7 +35,7 @@ ALLOWED_HOSTS: Set[str] = {
 
 _transport: Optional[httpx.AsyncBaseTransport] = None
 _extra_allowed: Set[str] = set()
-USER_AGENT = "TRUVEXA/0.1 (+https://truvexa.example; evidence-verification; contact via NCBI_EMAIL)"
+USER_AGENT = "Truveliq/0.1 (evidence-verification; contact via NCBI_EMAIL)"
 
 
 def set_transport(transport: Optional[httpx.AsyncBaseTransport], extra_hosts: Optional[Set[str]] = None) -> None:

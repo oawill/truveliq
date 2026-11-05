@@ -12,7 +12,7 @@ from .connectors.base import SourceConnector, SourceNotAvailable, SupplementQuer
 from .dedupe import find_duplicate, norm_doi, norm_url, title_hash
 from .matching import load_directory
 
-log = logging.getLogger("truvexa.watch")
+log = logging.getLogger("truveliq.watch")
 
 
 class IngestionService:

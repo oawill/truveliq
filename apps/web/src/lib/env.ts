@@ -13,4 +13,5 @@ export const SOCIAL_AUTH = process.env.NEXT_PUBLIC_SOCIAL_AUTH === "true";
 export const DEV_AUTH_ENABLED =
   process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_DEV_AUTH === "true" && !HAS_SUPABASE;
 
+// Legacy internal identifier, intentionally unchanged so existing local dev sessions keep working.
 export const DEV_COOKIE = "truvexa_dev";

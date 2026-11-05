@@ -7,7 +7,7 @@ import { Loading } from "../src/ui";
 
 function Routes() {
   const { loading, signedIn } = useAuth();
-  if (loading) return <Loading label="Starting TRUVEXA" />;
+  if (loading) return <Loading label="Starting Truveliq" />;
   return (
     <Stack screenOptions={{ headerShown: false }}>
       {/* Deep link target is reachable in both states; it stashes the URL then redirects. */}

@@ -20,7 +20,7 @@ def default_pending() -> List[PendingConnector]:
         PendingConnector(
             "nih_ods", "NIH Office of Dietary Supplements", "link-only",
             "ODS documents a fact-sheet API at ods.od.nih.gov/api, but requests to it (and to its RSS) returned HTTP 403 from our servers when tested "
-            "(automated access is blocked), so it is not integrated. TRUVEXA links to ODS fact sheets only."),
+            "(automated access is blocked), so it is not integrated. Truveliq links to ODS fact sheets only."),
         PendingConnector(
             "nccih", "NIH National Center for Complementary and Integrative Health", "link-only",
             "No official RSS/API feed was found: the candidate feed URLs we tried returned HTTP 404. Link-only references are used."),

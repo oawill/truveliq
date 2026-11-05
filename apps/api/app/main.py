@@ -15,7 +15,7 @@ from .errors import error_body, install_error_handlers
 from .routers import admin, analyses, checks, community, community_admin, cron, evidence, me, public, watch, watch_admin
 from .services.community.seeding import seed_directory
 
-log = logging.getLogger("truvexa")
+log = logging.getLogger("truveliq")
 
 
 def create_app(settings: Optional[Settings] = None, container: Optional[Container] = None) -> FastAPI:
@@ -41,8 +41,9 @@ def create_app(settings: Optional[Settings] = None, container: Optional[Containe
             sched.stop()
         await c.runner.stop()
 
-    app = FastAPI(title="TRUVEXA API", version=__version__, lifespan=lifespan,
-                  description="Question the Claim. Trust the Evidence. Educational fact-checking - not medical advice.")
+    app = FastAPI(title="Truveliq API", version=__version__, lifespan=lifespan,
+                  description="Truveliq: AI-Powered Health Claim Verification & Evidence Intelligence. Question the Claim. Trust the Evidence. "
+                              "Educational fact-checking, not medical advice. Operated by Cicerah Technologies Limited.")
     app.state.c = c
     install_error_handlers(app)
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=False,

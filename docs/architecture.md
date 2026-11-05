@@ -1,6 +1,6 @@
-# TRUVEXA architecture
+# Truveliq architecture
 
-TRUVEXA ("Question the Claim. Trust the Evidence.") is operated by Cicerah Technologies Limited.
+Truveliq ("Question the Claim. Trust the Evidence.") is operated by Cicerah Technologies Limited.
 
 ```
 web (Next.js, Vercel) ─┐                     ┌─ PubMed E-utilities

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createClient, TruvexaApiError } from "@truvexa/shared";
+import { createClient, TruveliqApiError } from "@truvexa/shared";
 import { API_URL } from "@/lib/env";
 import { getAccessToken } from "@/lib/auth";
 
@@ -8,18 +8,18 @@ export const api = createClient({ baseUrl: API_URL, getToken: getAccessToken });
 
 /** Friendly message for any thrown error. */
 export function errMsg(e: unknown): string {
-  if (e instanceof TruvexaApiError) {
+  if (e instanceof TruveliqApiError) {
     if (e.status === 401) return "Your session has expired or you are not signed in. Please log in again.";
     if (e.status === 403) return "You do not have permission to do that.";
     return e.message || `Request failed (${e.status}).`;
   }
-  if (e instanceof TypeError) return `Cannot reach the TRUVEXA API (${API_URL}). Please check your connection or try again shortly.`;
+  if (e instanceof TypeError) return `Cannot reach the Truveliq API (${API_URL}). Please check your connection or try again shortly.`;
   if (e instanceof Error) return e.message;
   return "Something went wrong. Please try again.";
 }
 
 export function isAuthError(e: unknown) {
-  return e instanceof TruvexaApiError && e.status === 401;
+  return e instanceof TruveliqApiError && e.status === 401;
 }
 
 /**
@@ -42,7 +42,7 @@ export async function adminApi<R = unknown>(method: string, path: string, body?:
       code = j?.error?.code ?? code;
       message = j?.error?.message ?? message;
     } catch {}
-    throw new TruvexaApiError(res.status, code, message);
+    throw new TruveliqApiError(res.status, code, message);
   }
   if (res.status === 204) return undefined as R;
   return (await res.json()) as R;

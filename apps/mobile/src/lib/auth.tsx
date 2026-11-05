@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { createClient, type TruvexaClient } from "@truvexa/shared";
+import { createClient, type TruveliqClient } from "@truvexa/shared";
 import { API_URL, DEV_AUTH_ENABLED } from "./config";
 import { supabase } from "./supabase";
 import { secureStorage } from "./storage";
@@ -14,7 +14,7 @@ interface AuthState {
   email: string | null;
   signedIn: boolean;
   mode: "supabase" | "dev" | "unconfigured";
-  api: TruvexaClient;
+  api: TruveliqClient;
   signIn(email: string, password: string): Promise<void>;
   signUp(email: string, password: string): Promise<{ needsConfirmation: boolean }>;
   resetPassword(email: string): Promise<void>;

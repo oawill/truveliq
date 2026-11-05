@@ -28,7 +28,7 @@ export default function DataRequest() {
   if (sent) return (<Screen><Notice>Your request was received and will be reviewed by a person. We will reply by email.</Notice><Button title="Done" onPress={() => router.back()} /></Screen>);
   return (
     <Screen keyboard>
-      <Text muted>If a TRUVEXA result about you is wrong, unfair, or should be removed, tell us. A human reviews every request.</Text>
+      <Text muted>If a Truveliq result about you is wrong, unfair, or should be removed, tell us. A human reviews every request.</Text>
       <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
         <Chip label="Correction" selected={kind === "correction"} onPress={() => setKind("correction")} />
         <Chip label="Removal" selected={kind === "removal"} onPress={() => setKind("removal")} />

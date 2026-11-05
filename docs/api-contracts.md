@@ -1,10 +1,10 @@
-# TRUVEXA API Contract (v1)
+# Truveliq API Contract (v1)
 
 Source of truth for types: `packages/shared/src/types.ts` (TypeScript) — mirrored by Pydantic models in `apps/api`. JSON is **snake_case**. Base path `/api/v1` (a legacy `/v1` alias may also be mounted). OpenAPI at `/openapi.json`, docs at `/docs`.
 
 ## Auth
 `Authorization: Bearer <Supabase access token>` (HS256, verified with `SUPABASE_JWT_SECRET`).
-Dev only (`TRUVEXA_ENV=development`, no Supabase configured): `Bearer dev:<email>` is accepted and creates a local dev user; the dev role is `admin` if email ends in `+admin@…`. Must be rejected in production.
+Dev only (`TRUVEXA_ENV=development` or `TRUVELIQ_ENV=development`, no Supabase configured): `Bearer dev:<email>` is accepted and creates a local dev user; the dev role is `admin` if email ends in `+admin@…`. Must be rejected in production.
 Public (no auth): `GET /api/v1/health`, `GET /api/v1/shared/{token}`, `GET /api/v1/evidence/sources`, `POST /api/v1/personal-data-requests`.
 Errors: `{"error": {"code": "...", "message": "..."}}` with proper HTTP status.
 

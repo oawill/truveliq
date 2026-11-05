@@ -20,7 +20,7 @@ NotificationCategory = Literal["official_safety_alert", "new_research", "materia
 DeliveryFrequency = Literal["immediate", "daily", "weekly", "off"]
 CATEGORIES = ["official_safety_alert", "new_research", "material_evidence_change", "followed_product_update", "community_follow_up"]
 
-REVISION_NOTICE = ("This follow-up is a personal report. It is not proof that a supplement caused any change, and it has not been verified by TRUVEXA.")
+REVISION_NOTICE = ("This follow-up is a personal report. It is not proof that a supplement caused any change, and it has not been verified by Truveliq.")
 SIDE_EFFECT_POINTER = (" If you noticed new side effects, see the adverse-event guidance (GET /community/safety-guidance) for how to report them to an official "
                        "body, and talk to a healthcare professional. If symptoms are severe, contact your local emergency number.")
 

@@ -3,7 +3,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { DisclosureType, DurationBucket, ExperienceInput, ExperienceOutcome, MyExperience } from "@truvexa/shared";
-import { TruvexaApiError } from "@truvexa/shared";
+import { TruveliqApiError } from "@truvexa/shared";
 import { Button, Input, Label, Select, Textarea } from "@truvexa/ui";
 import { api, errMsg } from "@/lib/api";
 import { DISCLOSURE_LABEL, DURATION_LABEL, DURATION_ORDER, OUTCOME_LABEL } from "@/lib/community";
@@ -79,9 +79,9 @@ function Inner({ existing, onSaved, onCancel }: Props) {
       const r = existing ? await api.updateExperience(existing.id, body) : await api.createExperience(body);
       setResult(r); onSaved?.(r);
     } catch (e2) {
-      if (e2 instanceof TruvexaApiError && e2.code === "dangerous_advice") {
-        setDanger("TRUVEXA cannot publish content that advises stopping or avoiding prescribed medication. Your text is still here: please remove that advice and try again. Sharing what happened to you is welcome; telling others to stop treatment is not.");
-      } else if (e2 instanceof TruvexaApiError && e2.status === 409) {
+      if (e2 instanceof TruveliqApiError && e2.code === "dangerous_advice") {
+        setDanger("Truveliq cannot publish content that advises stopping or avoiding prescribed medication. Your text is still here: please remove that advice and try again. Sharing what happened to you is welcome; telling others to stop treatment is not.");
+      } else if (e2 instanceof TruveliqApiError && e2.status === 409) {
         setErr("It looks like you already shared a very similar experience for this supplement. Check your stories, or edit the existing one.");
       } else setErr(errMsg(e2));
     } finally { setBusy(false); }
@@ -136,7 +136,7 @@ function Inner({ existing, onSaved, onCancel }: Props) {
 
       <fieldset className="space-y-3"><legend className="text-base font-semibold text-navy-900">Display and consent</legend>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 h-4 w-4 accent-teal-700" checked={f.display_anonymously} onChange={tick("display_anonymously")} /><span>Show my story as “Anonymous”.</span></label>
-        <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 h-4 w-4 accent-teal-700" checked={f.consent_public_display} onChange={tick("consent_public_display")} required /><span>I agree that my story may be displayed publicly on TRUVEXA. *</span></label>
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 h-4 w-4 accent-teal-700" checked={f.consent_public_display} onChange={tick("consent_public_display")} required /><span>I agree that my story may be displayed publicly on Truveliq. *</span></label>
         <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 h-4 w-4 accent-teal-700" checked={f.consent_privacy_ack} onChange={tick("consent_privacy_ack")} required /><span>I confirm my story contains no names, diagnoses, medication lists or other identifying information. *</span></label>
       </fieldset>
 

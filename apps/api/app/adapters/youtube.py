@@ -34,10 +34,10 @@ class YouTubeAdapter(PlatformAdapter):
 
     async def fetch_transcript(self, parsed: ParsedUrl) -> TranscriptOutcome:
         # The YouTube Data API's captions.list/download require OAuth authorization from the
-        # video owner. TRUVEXA does not scrape timedtext endpoints or use unofficial caption
+        # video owner. Truveliq does not scrape timedtext endpoints or use unofficial caption
         # libraries, so no transcript is obtainable for third-party videos.
         return TranscriptOutcome(
             None,
-            "YouTube only releases captions to the video owner through its API, and TRUVEXA does not use unofficial "
+            "YouTube only releases captions to the video owner through its API, and Truveliq does not use unofficial "
             "caption scrapers. Please paste the transcript (or the part you want checked).",
         )

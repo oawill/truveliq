@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { AlertTriangle, ShieldAlert } from "lucide-react";
 import type { SupplementProfile } from "@truvexa/shared";
-import { TruvexaApiError } from "@truvexa/shared";
+import { TruveliqApiError } from "@truvexa/shared";
 import { Button } from "@truvexa/ui";
 import { api, useAsync } from "@/lib/api";
 import { FollowButton } from "./follow-button";
@@ -23,7 +23,7 @@ function Sec({ id, title, children }: { id: string; title: string; children: Rea
 export function SupplementProfileView({ slug }: { slug: string }) {
   const { data, error, loading, reload } = useAsync(() => api.getSupplement(slug), [slug]);
   if (loading) return <Loading label="Loading supplement…" />;
-  if (error instanceof TruvexaApiError && error.status === 404) return <Empty title="Supplement not found" action={<Button asChild><Link href="/supplements">Browse the directory</Link></Button>}>We couldn’t find that supplement.</Empty>;
+  if (error instanceof TruveliqApiError && error.status === 404) return <Empty title="Supplement not found" action={<Button asChild><Link href="/supplements">Browse the directory</Link></Button>}>We couldn’t find that supplement.</Empty>;
   if (error || !data) return <ErrorBox error={error} onRetry={reload} />;
   return <Profile p={data} />;
 }
@@ -60,7 +60,7 @@ function Profile({ p }: { p: SupplementProfile }) {
 
       <Sec id="ev" title="Evidence by health outcome">
         {!reviewed ? (
-          <Notice><strong>Evidence review not yet run.</strong> TRUVEXA hasn’t retrieved and evaluated research for this supplement yet, so we show nothing here rather than guess.</Notice>
+          <Notice><strong>Evidence review not yet run.</strong> Truveliq hasn’t retrieved and evaluated research for this supplement yet, so we show nothing here rather than guess.</Notice>
         ) : p.evidence_by_outcome.length === 0 ? <p className="text-sm text-navy-700">The review found no outcome-specific evidence to summarise.</p> : (
           <ul className="space-y-3">{p.evidence_by_outcome.map((o, i) => (
             <li key={i} className="rounded-xl border border-navy-100 p-4">

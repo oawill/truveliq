@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal";
 
-export const metadata: Metadata = { title: "Community Guidelines", description: "The rules for sharing experiences on TRUVEXA." };
+export const metadata: Metadata = { title: "Community Guidelines", description: "The rules for sharing experiences on Truveliq." };
 
 export default function Page() {
   return (
     <LegalPage title="Community guidelines" updated="November 2026" sections={[
-      { title: "Stories are not evidence", body: <p>Experiences shared here are personal, self-selected accounts. They can’t show that a supplement works or is safe, because many other things may explain what a person noticed. TRUVEXA shows them separately from research evidence and never ranks them.</p> },
+      { title: "Stories are not evidence", body: <p>Experiences shared here are personal, self-selected accounts. They can’t show that a supplement works or is safe, because many other things may explain what a person noticed. Truveliq shows them separately from research evidence and never ranks them.</p> },
       { title: "No medical advice", body: <p>Describe what happened to you. Don’t tell others what to take, how much, or what to do about their health.</p> },
       { title: "Never advise abandoning medication", body: <p>Content that tells people to stop, skip, or replace prescribed medication or treatment will be rejected. If you changed treatment, talk about it with your clinician, not as advice to others.</p> },
       { title: "Disclose any relationship", body: <p>If you were paid, sponsored, given free product, use an affiliate link or promo code, or have any financial interest, say so in the disclosure section. Undisclosed promotion is removed.</p> },

@@ -63,7 +63,7 @@ class WatchEngine:
             slugs = match_research(r["title"], r.get("abstract"), directory)
             n += 1
             if not slugs:
-                self.store.update("research_updates", r["id"], {"processed": True, "change_type": "no_material_change", "note": "Not matched to any supplement in the TRUVEXA directory."})
+                self.store.update("research_updates", r["id"], {"processed": True, "change_type": "no_material_change", "note": "Not matched to any supplement in the Truveliq directory."})
                 continue
             text = f"{r['title']} {r.get('abstract') or ''}"
             tk = set(tokens(text))
@@ -151,7 +151,7 @@ class WatchEngine:
                 changed_ids.add(t)
                 self.store.update("research_updates", t, {"change_type": direction, "note": (
                     f"A new study was published. An AI-assisted appraisal suggests the assessment of '{base['outcome']}' could change; a candidate version is awaiting clinical review. "
-                    "The published assessment is unchanged, and a single study does not by itself change TRUVEXA's assessment.")})
+                    "The published assessment is unchanged, and a single study does not by itself change Truveliq's assessment.")})
         for u in ups:
             patch = {"appraised": True}
             if u["id"] not in changed_ids and u["change_type"] != "safety_updated":

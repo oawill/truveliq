@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
-import { Button, Input, Notice, Screen, Text, Card } from "../../src/ui";
+import { Logo, Button, Input, Notice, Screen, Text, Card } from "../../src/ui";
 import { useAuth } from "../../src/lib/auth";
 import { errMsg } from "../../src/lib/format";
 import { DEV_AUTH_ENABLED } from "../../src/lib/config";
@@ -29,6 +29,7 @@ export default function Login() {
 
   return (
     <Screen keyboard>
+      <Logo size={36} />
       <Text variant="title">Welcome back</Text>
       {mode === "unconfigured" && <Notice tone="warn">This build has no authentication configured (missing Supabase settings).</Notice>}
       <Input label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />

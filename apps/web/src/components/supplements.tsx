@@ -76,7 +76,7 @@ export function Supplements() {
         </div>
         {err && <p role="alert" className="text-sm font-medium text-red-700">{err}</p>}
         <Button type="submit" disabled={busy}>{busy ? "Checking…" : "Check supplement"}</Button>
-        <Notice>Educational information only. TRUVEXA never advises starting, changing, or stopping any medication or treatment — talk to a pharmacist or doctor.</Notice>
+        <Notice>Educational information only. Truveliq never advises starting, changing, or stopping any medication or treatment — talk to a pharmacist or doctor.</Notice>
       </form>
 
       <div aria-live="polite">

@@ -112,7 +112,7 @@ def enforce_classification(
             return classification, None
         target = "unable_to_assess" if sources_all_failed else "unsupported_insufficient"
         return target, (
-            "No retrieved evidence record could be cited for this claim, so TRUVEXA cannot say it is supported or contradicted."
+            "No retrieved evidence record could be cited for this claim, so Truveliq cannot say it is supported or contradicted."
             if retrieved_count == 0 else "None of the retrieved records could be validly cited for this claim."
         )
     if classification == "contradicted":

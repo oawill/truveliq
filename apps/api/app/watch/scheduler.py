@@ -8,7 +8,7 @@ from typing import Dict, Optional
 
 from .jobs import run_job
 
-log = logging.getLogger("truvexa.scheduler")
+log = logging.getLogger("truveliq.scheduler")
 EVERY = {"ingest": 6 * 3600, "match": 900, "deliver": 300, "expire-alerts": 24 * 3600}
 
 

@@ -2,20 +2,22 @@ import type { Classification, HarmLevel, CredentialStatus } from "@truvexa/share
 
 export const colors = {
   bg: "#FFFFFF",
-  navy: "#0B1F3A",
-  text: "#0B1F3A",
+  navy: "#0B1F3B",
+  text: "#0F172A",
   textMuted: "#4A5B73", // 6.9:1 on white
   border: "#D9E2EA",
-  teal: "#0F8F7E", // 4.0:1 on white: use for large text/icons/fills with white text >= 14pt bold
-  tealDark: "#0A6E61", // 6.0:1 on white: use for small teal text
-  emerald: "#10B981",
-  tint: "#EAF7F4",
-  tintStrong: "#D3F0E9",
-  surface: "#F6F9FB",
-  danger: "#A11D1D",
+  teal: "#00A88E", // brand teal; 3.0:1 on white, so use for icons/fills/large shapes (navy text on teal is 5.5:1), never small white-on-teal text
+  tealDark: "#007A68", // 5.3:1 on white: use for small teal text and buttons with white text
+  emerald: "#16A34A",
+  tint: "#E6F7F4",
+  tintStrong: "#CBEFE8",
+  surface: "#F8FAFC",
+  danger: "#DC2626",
   dangerBg: "#FDE8E8",
   warn: "#8A5A00",
-  warnBg: "#FFF4DB",
+  warnBg: "#FEF3C7",
+  blue: "#2563EB",
+  amber: "#F59E0B",
   white: "#FFFFFF",
 } as const;
 

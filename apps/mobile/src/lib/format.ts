@@ -21,7 +21,7 @@ export const errMsg = (e: unknown): string => {
   if (e instanceof Error) {
     // fetch() rejects with TypeError when the API cannot be reached at all.
     if (e instanceof TypeError || /network request failed|failed to fetch|load failed/i.test(e.message)) {
-      return "We can't reach TRUVEXA right now. Check your connection and try again.";
+      return "We can't reach Truveliq right now. Check your connection and try again.";
     }
     return e.message;
   }

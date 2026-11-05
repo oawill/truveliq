@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { ChangeType, MonitoredSource, SafetyAlert } from "@truvexa/shared";
-import { TruvexaApiError } from "@truvexa/shared";
+import { TruveliqApiError } from "@truvexa/shared";
 import { Button, Input, Label, Select } from "@truvexa/ui";
 import { api, useAsync } from "@/lib/api";
 import { usePaged } from "@/lib/paged";
@@ -85,13 +85,13 @@ export function AlertsList() {
 export function AlertDetail({ id }: { id: string }) {
   const { data, error, loading, reload } = useAsync(() => api.getSafetyAlert(id), [id]);
   if (loading) return <Loading label="Loading alert…" />;
-  if (error instanceof TruvexaApiError && error.status === 404) return <Empty title="Alert not found" action={<Button asChild><Link href="/evidence-watch/alerts">All alerts</Link></Button>}>We couldn’t find that alert.</Empty>;
+  if (error instanceof TruveliqApiError && error.status === 404) return <Empty title="Alert not found" action={<Button asChild><Link href="/evidence-watch/alerts">All alerts</Link></Button>}>We couldn’t find that alert.</Empty>;
   if (error || !data) return <ErrorBox error={error} onRetry={reload} />;
   return (
     <div className="space-y-4">
       <Link href="/evidence-watch/alerts" className="text-sm font-semibold text-teal-800 underline">← All safety alerts</Link>
       <ul><AlertItem a={data} detail /></ul>
-      <p className="text-xs text-navy-700">TRUVEXA republishes official notices for convenience. The authority’s own notice is the source of truth. This is not medical advice; ask a pharmacist or doctor about any product you use.</p>
+      <p className="text-xs text-navy-700">Truveliq republishes official notices for convenience. The authority’s own notice is the source of truth. This is not medical advice; ask a pharmacist or doctor about any product you use.</p>
     </div>
   );
 }

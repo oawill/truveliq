@@ -34,7 +34,7 @@ export default function Explore() {
       <Input label="Search supplements" value={q} onChangeText={setQ} placeholder="Name, alias, or ingredient" returnKeyType="search" autoCapitalize="none"
         onSubmitEditing={() => setTerm(q.trim())} />
       <Button title="Search" icon="search" onPress={() => setTerm(q.trim())} />
-      <Text variant="caption" muted>{term ? "Ordered by search relevance." : "Listed alphabetically. TRUVEXA does not rank supplements by popularity or positive reviews."}</Text>
+      <Text variant="caption" muted>{term ? "Ordered by search relevance." : "Listed alphabetically. Truveliq does not rank supplements by popularity or positive reviews."}</Text>
       {error && <Notice tone="error">{error}</Notice>}
       {items.map((s) => (
         <Pressable key={s.slug} accessibilityRole="button" accessibilityLabel={`${s.name}, ${s.experience_count} published community experiences, ${s.last_evidence_review ? `evidence reviewed ${fmtDate(s.last_evidence_review)}` : "evidence review not yet run"}`}

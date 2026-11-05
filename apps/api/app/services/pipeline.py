@@ -23,11 +23,11 @@ from ..store.base import Row, Store, new_id, now_iso
 from . import safety
 from .transcript import ParsedTranscript, parse_transcript, max_timestamp
 
-log = logging.getLogger("truvexa.pipeline")
+log = logging.getLogger("truveliq.pipeline")
 ANALYSIS_VERSION = "pipeline-1.0"
 
 AI_UNAVAILABLE_MSG = (
-    "TRUVEXA could not analyse this video because no AI provider is configured on the server. "
+    "Truveliq could not analyse this video because no AI provider is configured on the server. "
     "No claims were extracted and no results were generated."
 )
 
@@ -271,7 +271,7 @@ class Pipeline:
             "study_type": r.study_type, "population": r.population, "sample_size": r.sample_size, "key_findings": r.key_findings,
             "limitations": r.limitations, "abstract": (r.abstract or "")[:4000] or None, "retrieved_at": retrieved_at,
             "verified_retrieved": True, "created_at": now_iso(), "analysis_version": ANALYSIS_VERSION,
-            "provenance": {"client": r.source, "fetched_at": retrieved_at, "record_id": r.source_record_id, "fetched_by": "truvexa-api"},
+            "provenance": {"client": r.source, "fetched_at": retrieved_at, "record_id": r.source_record_id, "fetched_by": "truveliq-api"},
         }
 
     # ---------- C ----------
@@ -307,7 +307,7 @@ class Pipeline:
                 (facts if ids else moved).append(f.statement)
             explanation = safety.sanitize_text(ev.explanation) or ""
             if note:
-                explanation = (explanation + " " if explanation else "") + f"[TRUVEXA note: {note}]"
+                explanation = (explanation + " " if explanation else "") + f"[Truveliq note: {note}]"
             harm = ev.harm_level if safety.harm_rank(ev.harm_level) >= safety.harm_rank(floor) else floor
             rationale = safety.sanitize_text(ev.harm_rationale) or ""
             if harm != ev.harm_level:
@@ -324,7 +324,7 @@ class Pipeline:
             cited, evals = [], {}
             harm = floor if floor != "none" else "low"
             row = {
-                "classification": "unable_to_assess", "explanation": "Automated evaluation of this claim failed, so TRUVEXA could not assess it. It has been sent for human review.",
+                "classification": "unable_to_assess", "explanation": "Automated evaluation of this claim failed, so Truveliq could not assess it. It has been sent for human review.",
                 "confidence": "low", "uncertainty_explanation": "No evaluation was produced.", "harm_level": harm,
                 "harm_rationale": "Not assessed automatically; level reflects wording patterns only.", "missing_context": [],
                 "questions_for_clinician": [], "verified_facts": [], "assumptions": [],

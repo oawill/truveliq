@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  ActivityIndicator, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View,
+  ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text as RNText, TextInput, View,
   type TextInputProps, type TextProps, type ViewProps, type StyleProp, type ViewStyle, type TextStyle,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -201,3 +201,16 @@ export function Chip({ label, selected, onPress }: { label: string; selected: bo
 }
 
 export const styles = StyleSheet.create({});
+
+/* ---------- Logo (icon image + text wordmark) ---------- */
+export function Logo({ size = 40, showTagline }: { size?: number; showTagline?: boolean }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md }} accessible accessibilityRole="header" accessibilityLabel="Truveliq. Question the Claim. Trust the Evidence.">
+      <Image source={require("../../assets/icon-512.png")} style={{ width: size, height: size, borderRadius: size * 0.22 }} accessibilityIgnoresInvertColors />
+      <View>
+        <Text variant="title" color={colors.navy} style={{ fontSize: size * 0.6, lineHeight: size * 0.75, letterSpacing: -0.5 }}>Truveliq</Text>
+        {showTagline ? <Text variant="caption" muted>Question the Claim. Trust the Evidence.</Text> : null}
+      </View>
+    </View>
+  );
+}

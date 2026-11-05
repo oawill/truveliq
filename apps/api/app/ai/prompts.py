@@ -60,7 +60,7 @@ BENEFIT_SYSTEM = (
 )
 
 APPRAISAL_SYSTEM = (
-    "You compare NEWLY PUBLISHED research records with the CURRENT published TRUVEXA evidence assessment for one supplement, and propose whether "
+    "You compare NEWLY PUBLISHED research records with the CURRENT published Truveliq evidence assessment for one supplement, and propose whether "
     "the assessment of each outcome might change. A human clinical reviewer decides; you only propose. "
     + GUARD
     + "Rules:\n"

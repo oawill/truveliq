@@ -33,7 +33,7 @@ export const MATCH_STYLE: Record<MatchConfidence, Treatment> = {
   ingredient_match: { icon: "flask", fg: "#0A6E61", bg: "#E3F6F2", border: "#86D2C5" },
   possible_name_match: { icon: "help-circle", fg: "#8A5A00", bg: "#FFF4DB", border: "#EBC980" },
 };
-export const NEUTRAL_UPDATE_NOTE = "A new study does not by itself change TRUVEXA's assessment. Assessments change only after a human reviewer approves an update.";
+export const NEUTRAL_UPDATE_NOTE = "A new study does not by itself change Truveliq's assessment. Assessments change only after a human reviewer approves an update.";
 export const CATEGORY_LABEL: Record<NotificationCategory, string> = {
   official_safety_alert: "Official safety alerts", new_research: "New research", material_evidence_change: "Material evidence changes",
   followed_product_update: "Followed product updates", community_follow_up: "Community follow-ups",

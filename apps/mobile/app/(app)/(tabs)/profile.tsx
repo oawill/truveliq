@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Alert, Linking, Platform, Share, Switch, View } from "react-native";
 import type { NotificationPreferences, UserProfile } from "@truvexa/shared";
+import Constants from "expo-constants";
+import { MEDICAL_DISCLAIMER } from "@truvexa/shared";
 import { Button, Card, Loading, Notice, Screen, Section, Text } from "../../../src/ui";
 import { useAuth } from "../../../src/lib/auth";
 import { SITE_URL } from "../../../src/lib/config";
@@ -30,7 +32,7 @@ export default function Profile() {
     setBusy(true); setError(null);
     try {
       const data = JSON.stringify(await api.exportMyData(), null, 2);
-      await Share.share({ message: data, title: "TRUVEXA data export" });
+      await Share.share({ message: data, title: "Truveliq data export" });
     } catch (e) { setError(errMsg(e)); } finally { setBusy(false); }
   }
   function confirmDelete() {
@@ -67,8 +69,16 @@ export default function Profile() {
         <Button title="Terms of Service" variant="ghost" onPress={() => legal("/terms")} />
         <Button title="Medical Disclaimer" variant="ghost" onPress={() => legal("/medical-disclaimer")} />
       </Section>
+      <Section title="About Truveliq">
+        <Card>
+          <Text variant="label">Truveliq AI · version {Constants.expoConfig?.version ?? "dev"}</Text>
+          <Text variant="small">Question the Claim. Trust the Evidence.</Text>
+          <Text variant="small" muted>Built by Cicerah Technologies Limited.</Text>
+          <Text variant="caption" muted>{MEDICAL_DISCLAIMER}</Text>
+        </Card>
+      </Section>
       <Button title="Sign out" variant="secondary" icon="log-out-outline" onPress={() => { void signOut(); }} />
-      <Text variant="caption" muted center>TRUVEXA by Cicerah Technologies Limited</Text>
+      <Text variant="caption" muted center>Truveliq by Cicerah Technologies Limited</Text>
     </Screen>
   );
 }

@@ -108,12 +108,12 @@ function ExportData() {
       const data = await api.exportMyData();
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = `truvexa-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = URL.createObjectURL(blob); a.download = `truveliq-data-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
     } catch (e) { setErr(errMsg(e)); } finally { setBusy(false); }
   }
   return (
-    <Card><CardHeader><CardTitle>Export your data</CardTitle><CardDescription>Download everything TRUVEXA holds about you as a JSON file.</CardDescription></CardHeader>
+    <Card><CardHeader><CardTitle>Export your data</CardTitle><CardDescription>Download everything Truveliq holds about you as a JSON file.</CardDescription></CardHeader>
       <CardContent>
         <Button variant="outline" onClick={go} disabled={busy}><Download className="h-4 w-4" aria-hidden />{busy ? "Preparing…" : "Download JSON"}</Button>
         {err && <p role="alert" className="mt-2 text-sm text-red-700">{err}</p>}

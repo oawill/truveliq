@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { Badge, Button, Card } from "@truvexa/ui";
 import { PageShell, Notice } from "@/components/states";
 
-export const metadata: Metadata = { title: "Pricing", description: "TRUVEXA plans. Start free; paid plans are coming soon." };
+export const metadata: Metadata = { title: "Pricing", description: "Truveliq plans. Start free; paid plans are coming soon." };
 
 const PLANS = [
   { name: "Free", price: "Free", available: true, cta: "Get Started Free", href: "/signup", features: ["Check video links and pasted claims", "Full evidence-based reports with citations", "Doctor credential and supplement checkers", "Save reports, history, and optional share links", "Corrections and data export"], note: "Fair-use limits may apply." },

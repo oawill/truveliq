@@ -93,7 +93,7 @@ def screen(fields: Dict[str, Optional[str]], disclosure_type: str, account_age_h
     blob = "\n".join(v for v in fields.values() if v)
     if is_dangerous_advice(blob):
         res.rejected = True
-        res.reject_reason = ("This text appears to advise stopping, avoiding or replacing prescribed medication. TRUVEXA cannot publish that. "
+        res.reject_reason = ("This text appears to advise stopping, avoiding or replacing prescribed medication. Truveliq cannot publish that. "
                              "Please describe only your own experience, and encourage readers to talk to their clinician about any medication.")
         return res
     if _PERSONAL_STOP.search(blob):

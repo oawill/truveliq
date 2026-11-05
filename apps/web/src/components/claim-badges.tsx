@@ -13,7 +13,7 @@ export const CLASS_STYLE: Record<Classification, { icon: typeof CheckCircle2; cl
 };
 
 export const CLASS_DEFINITION: Record<Classification, string> = {
-  supported: "Reliable human evidence retrieved by TRUVEXA supports the claim as worded.",
+  supported: "Reliable human evidence retrieved by Truveliq supports the claim as worded.",
   partially_supported: "Some evidence supports part of the claim, but not all of it or not in the way it is stated.",
   unsupported_insufficient: "We did not find enough reliable evidence to support the claim. This is not proof that it is false.",
   contradicted: "Reliable retrieved evidence points the other way. Only used when such evidence was actually found.",

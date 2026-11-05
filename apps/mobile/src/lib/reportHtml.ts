@@ -31,7 +31,7 @@ export function reportToHtml(r: Report): string {
 h1{font-size:22px;margin:0}h2{font-size:17px;margin-top:22px;color:#0A6E61}h3{font-size:15px;margin-bottom:4px}h4{font-size:13px;margin:10px 0 2px}
 .claim{border:1px solid #D9E2EA;border-radius:10px;padding:12px;margin:10px 0;page-break-inside:avoid}.quote{font-style:italic}
 small,.meta{color:#4A5B73;font-size:12px}.disc{background:#EAF7F4;border-radius:8px;padding:10px;font-size:12px;margin-top:20px}a{color:#0A6E61;word-break:break-all}</style></head><body>
-<h1>TRUVEXA evidence report</h1><p class="meta">Question the Claim. Trust the Evidence.</p>
+<h1>Truveliq evidence report</h1><p class="meta">Truveliq AI · Cicerah Technologies Limited</p><p class="meta">Question the Claim. Trust the Evidence.</p>
 <p><b>${esc(r.video_title ?? "Untitled video")}</b>${r.channel_name ? ` - ${esc(r.channel_name)}` : ""}<br><a href="${esc(r.url)}">${esc(r.url)}</a></p>
 <p class="meta">Analysis date: ${esc(fmtDate(r.analysis_date))} | Evidence retrieved: ${esc(fmtDate(r.evidence_retrieved_at))}${r.ai_provider ? ` | AI: ${esc(r.ai_provider)} (model output, not clinical verification)` : ""}</p>
 <h2>Claims</h2>${claims || "<p>No health claims were identified.</p>"}

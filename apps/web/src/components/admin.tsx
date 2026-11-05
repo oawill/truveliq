@@ -51,7 +51,7 @@ export function AdminConsole() {
   if (me.error || !me.data) return <ErrorBox error={me.error} onRetry={me.reload} />;
   const role = me.data.role;
   if (role !== "admin" && role !== "reviewer") {
-    return <Notice tone="warn"><strong>Not authorized.</strong> This area is for TRUVEXA admins and reviewers.</Notice>;
+    return <Notice tone="warn"><strong>Not authorized.</strong> This area is for Truveliq admins and reviewers.</Notice>;
   }
   const tabs = TABS.filter((t) => role === "admin" || t.reviewer);
   return (

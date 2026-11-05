@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
-import { Button, Input, Notice, Screen, Text } from "../../src/ui";
+import { Logo, Button, Input, Notice, Screen, Text } from "../../src/ui";
 import { useAuth } from "../../src/lib/auth";
 import { errMsg } from "../../src/lib/format";
 import { DEV_AUTH_ENABLED } from "../../src/lib/config";
@@ -37,6 +37,7 @@ export default function Register() {
   }
   return (
     <Screen keyboard>
+      <Logo size={36} />
       <Text variant="title">Create your account</Text>
       <Input label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />
       {mode === "supabase" && <Input label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="new-password" textContentType="newPassword" hint="At least 8 characters." />}

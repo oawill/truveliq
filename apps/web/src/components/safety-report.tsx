@@ -71,13 +71,13 @@ function Inner() {
         <Urgent />
         {submitted ? (
           <div role="status" aria-live="polite" className="space-y-3">
-            <Notice tone="ok"><strong>Your community safety report was received</strong> (reference {submitted.id}). TRUVEXA reviews these reports; we don’t infer that a supplement caused what happened.</Notice>
+            <Notice tone="ok"><strong>Your community safety report was received</strong> (reference {submitted.id}). Truveliq reviews these reports; we don’t infer that a supplement caused what happened.</Notice>
             {(submitted.severity === "serious" || submitted.severity === "life_threatening") && <Urgent />}
             <Button variant="outline" onClick={() => setSubmitted(null)}>Submit another report</Button>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="space-y-4">
-            <Notice tone="warn">This is a community report to TRUVEXA, <strong>not an official regulatory report</strong>, and it does not say a supplement caused anything. Please also report officially using the links shown. Don’t include your name or medication lists.</Notice>
+            <Notice tone="warn">This is a community report to Truveliq, <strong>not an official regulatory report</strong>, and it does not say a supplement caused anything. Please also report officially using the links shown. Don’t include your name or medication lists.</Notice>
             <div><Label htmlFor="s-sup">Supplement or product *</Label><Input id="s-sup" value={f.supplement_name} onChange={(e) => setF({ ...f, supplement_name: e.target.value })} required /></div>
             <div><Label htmlFor="s-desc">What happened? *</Label><Textarea id="s-desc" rows={5} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} required /></div>
             <div className="grid gap-4 sm:grid-cols-2">

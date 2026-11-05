@@ -1,4 +1,6 @@
-# TRUVEXA mobile (Expo / React Native)
+# Truveliq mobile (Expo / React Native)
+
+Truveliq AI by Cicerah Technologies Limited. *Question the Claim. Trust the Evidence.* (Formerly TRUVEXA: see "Brand migration" below.)
 
 Standalone npm project (not a root workspace member). Shared types/client are imported from `../../packages/shared/src` via the `@truvexa/shared` alias (tsconfig `paths` + Metro `watchFolders`/`extraNodeModules`).
 
@@ -16,11 +18,11 @@ The shared client prefixes `/api/v1`, so `EXPO_PUBLIC_API_URL` is the bare origi
 - Dev sign-in (`Bearer dev:<email>`) works only when `__DEV__` is true, `EXPO_PUBLIC_DEV_AUTH=true`, and no Supabase vars are set. It is statically disabled in release builds.
 
 ## Deep link (implemented)
-`truvexa://check?url=<encoded link>` opens `app/check.tsx`, which prefills the Submit screen (after sign-in if signed out). Test: `npx uri-scheme open "truvexa://check?url=https%3A%2F%2Fyoutu.be%2Fabc" --ios`.
+`truveliq://check?url=<encoded link>` (primary) and the legacy `truvexa://check?url=<encoded link>` (still registered, so old links keep working) open `app/check.tsx`, which prefills the Submit screen (after sign-in if signed out). Test: `npx uri-scheme open "truveliq://check?url=https%3A%2F%2Fyoutu.be%2Fabc" --ios`.
 
 ## Share extensions: NOT implemented, NOT tested
 Planned design only; do not assume it works.
-- **iOS Share Extension**: a Share Extension target (via a config plugin or `expo-share-extension`) accepting URLs/text, writing the URL to an App Group, then opening `truvexa://check?url=...`. Requires a development build / EAS (not Expo Go), App Group entitlement, and Apple review.
+- **iOS Share Extension**: a Share Extension target (via a config plugin or `expo-share-extension`) accepting URLs/text, writing the URL to an App Group, then opening `truveliq://check?url=...`. Requires a development build / EAS (not Expo Go), App Group entitlement, and Apple review.
 - **Android**: an `intent-filter` for `ACTION_SEND` with `text/plain` on the main activity (config plugin), extracting the URL from `EXTRA_TEXT` and routing to `/check`.
 Until then, users paste a link or use the deep link above.
 
@@ -39,6 +41,14 @@ Routes: `/watch` (dashboard: official safety alerts first, research, assessment 
 - Taps are routed by `deep_link {kind, ref}` in the payload (also from a killed app via `useLastNotificationResponse`).
 - Sign-out calls `removePushToken` (best effort) before clearing the session.
 - Credentials you must set up before push can work: run `eas init` and set `EXPO_PUBLIC_EAS_PROJECT_ID`; **Android**: a Firebase (FCM v1) service account key uploaded via `eas credentials` plus `google-services.json`; **iOS**: an APNs key, configured through EAS (`eas credentials`) on a paid Apple Developer account. Push needs a development/preview/production build, not Expo Go, and a physical device. Do not assume delivery works until tested on hardware.
+
+## Brand migration (TRUVEXA to Truveliq)
+Display name, UI copy, icons/splash, PDF header and the Android notification channel are now Truveliq. The URL schemes are `["truveliq", "truvexa"]`.
+These identifiers intentionally keep the old name:
+- `ios.bundleIdentifier` and `android.package` (`com.cicerah.truvexa`), `slug` (`truvexa`): changing them breaks installed dev builds, EAS/Expo project linkage and push credentials.
+- npm package names `@truvexa/mobile` and `@truvexa/shared` (the alias path to the shared package), SecureStore keys `truvexa.dev_email` and `truvexa.push_token`, and the legacy `TruvexaApiError`/`TruvexaClient` aliases exported by the shared package (the app uses the `Truveliq*` names).
+A controlled migration would mean: register new bundle id/package in App Store Connect and Play Console (new app records, or a transfer plan), create a new EAS project and update `slug`/projectId, re-issue APNs/FCM credentials and push tokens, ship a release that reads both old and new SecureStore keys, keep the `truvexa` scheme until old links have aged out, then rename the npm packages.
+Default site URL fallback is the currently deployed Vercel URL `https://truvexa-web.vercel.app` (no custom domain is assumed) (set `EXPO_PUBLIC_SITE_URL` to override).
 
 ## Notes / known gaps
 - Web preview works for layout checks only; PDF uses expo-print (native share sheet on devices).

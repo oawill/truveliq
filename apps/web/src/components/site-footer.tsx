@@ -15,10 +15,10 @@ export function SiteFooter() {
           <FooterCol title="Legal" links={[["/privacy", "Privacy"], ["/terms", "Terms"], ["/medical-disclaimer", "Medical Disclaimer"]]} />
         </div>
         <p className="mt-8 rounded-xl border border-navy-100 bg-white p-4 text-xs leading-relaxed text-navy-700">
-          TRUVEXA is an educational fact-checking tool, not medical advice. AI-generated analysis has not been independently clinically verified. Talk to a qualified healthcare professional before changing any treatment or medication.
+          Truveliq is an educational fact-checking tool, not medical advice. AI-generated analysis has not been independently clinically verified. Talk to a qualified healthcare professional before changing any treatment or medication.
         </p>
         <p className="mt-6 text-xs text-navy-600">
-          © {new Date().getFullYear()} TRUVEXA™ is a product of Cicerah Technologies Limited. All rights reserved.
+          © {new Date().getFullYear()} Truveliq™ is a product of Cicerah Technologies Limited. All rights reserved.
         </p>
       </div>
     </footer>

@@ -31,7 +31,7 @@ export function validatePlatformUrl(raw: string): UrlCheck {
   const host = u.hostname.toLowerCase();
   const hit = HOSTS.find(([, re]) => re.test(host));
   if (!hit) {
-    return { ok: false, message: "TRUVEXA currently supports YouTube, TikTok, Instagram, and Facebook links." };
+    return { ok: false, message: "Truveliq currently supports YouTube, TikTok, Instagram, and Facebook links." };
   }
   return { ok: true, platform: hit[0], url: u.toString() };
 }

@@ -18,7 +18,7 @@ export function detectPlatform(raw: string): { ok: true; url: string; platform: 
   for (const p of Object.keys(HOSTS) as Platform[]) {
     if (HOSTS[p].some((h) => host === h || host.endsWith(`.${h}`))) return { ok: true, url: u.toString(), platform: p };
   }
-  return { ok: false, error: "TRUVEXA supports YouTube, TikTok, Instagram, and Facebook links." };
+  return { ok: false, error: "Truveliq supports YouTube, TikTok, Instagram, and Facebook links." };
 }
 
 export const PLATFORM_LABEL: Record<Platform, string> = { youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram", facebook: "Facebook" };

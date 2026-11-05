@@ -4,7 +4,7 @@ import { useAuth } from "../src/lib/auth";
 import { setPendingUrl } from "../src/lib/pending";
 import { Loading } from "../src/ui";
 
-/** Deep link: truvexa://check?url=<link>. Prefills the Submit screen (after sign-in if needed). */
+/** Deep link: truveliq://check?url=<link>. Prefills the Submit screen (after sign-in if needed). */
 export default function Check() {
   const { url } = useLocalSearchParams<{ url?: string }>();
   const { signedIn, loading } = useAuth();

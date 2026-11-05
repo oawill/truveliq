@@ -6,6 +6,7 @@ import { Button, Input, Label } from "@truvexa/ui";
 import { authConfigured, oauth, sendPasswordReset, signIn, signUp, updatePassword } from "@/lib/auth";
 import { DEV_AUTH_ENABLED, SOCIAL_AUTH } from "@/lib/env";
 import { Notice } from "./states";
+import { Logo } from "./logo";
 
 function safeNext(n: string | null) {
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/dashboard";
@@ -14,6 +15,7 @@ function safeNext(n: string | null) {
 function Shell({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto w-full max-w-md px-4 py-12">
+      <div className="mb-5 flex justify-center"><Logo /></div>
       <div className="rounded-3xl border border-navy-100 bg-white p-6 shadow-card sm:p-8">
         <h1 className="text-2xl font-bold tracking-tight text-navy-900">{title}</h1>
         {sub && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
@@ -55,7 +57,7 @@ function LoginInner() {
   }
   const next = params.get("next");
   return (
-    <Shell title="Log in" sub="Welcome back to TRUVEXA.">
+    <Shell title="Log in" sub="Welcome back to Truveliq.">
       <ConfigNotice />
       <Social />
       <form onSubmit={submit} className="space-y-4">
@@ -98,7 +100,7 @@ function SignupInner() {
         <div><Label htmlFor="su-pw">Password</Label><Input id="su-pw" type="password" required={!DEV_AUTH_ENABLED} minLength={DEV_AUTH_ENABLED ? undefined : 8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-describedby="su-pw-h" /><p id="su-pw-h" className="mt-1 text-xs text-navy-600">At least 8 characters.</p></div>
         <label className="flex items-start gap-2 text-sm text-navy-800">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-4 w-4 rounded border-navy-300 accent-teal-700" />
-          <span>I agree to the <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>, and understand TRUVEXA is not medical advice.</span>
+          <span>I agree to the <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>, and understand Truveliq is not medical advice.</span>
         </label>
         {err && <p role="alert" className="text-sm font-medium text-red-700">{err}</p>}
         <Button type="submit" className="w-full" disabled={busy || !authConfigured}>{busy ? "Creating account…" : "Get Started Free"}</Button>

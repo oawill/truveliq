@@ -123,4 +123,4 @@ def parse_video_url(raw: str) -> ParsedUrl:
             return ParsedUrl("facebook", f"https://www.facebook.com/watch/?v={vid}", str(vid), raw)
         raise UrlError("invalid_url", "This does not look like a public Facebook video link.")
 
-    raise UrlError("unsupported_platform", "TRUVEXA currently supports YouTube, TikTok, Instagram and Facebook video links.")
+    raise UrlError("unsupported_platform", "Truveliq currently supports YouTube, TikTok, Instagram and Facebook video links.")

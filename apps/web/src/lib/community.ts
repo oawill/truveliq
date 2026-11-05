@@ -24,4 +24,4 @@ export const REPORT_REASON_LABEL: Record<CommunityReportInput["reason"], string>
   personal_attack: "Personal attack or harassment", unsupported_cure_claim: "Unsupported cure claim", private_information: "Contains private information", other: "Something else",
 };
 export const SEVERITY_LABEL: Record<AdverseSeverity, string> = { mild: "Mild", moderate: "Moderate", serious: "Serious", life_threatening: "Life-threatening", unsure: "Not sure" };
-export const URGENT_TEXT = "If you or someone else may be seriously unwell, seek urgent medical help now: contact your local emergency number or a doctor. Do not wait for a response from TRUVEXA.";
+export const URGENT_TEXT = "If you or someone else may be seriously unwell, seek urgent medical help now: contact your local emergency number or a doctor. Do not wait for a response from Truveliq.";

@@ -30,7 +30,7 @@ export function NotificationSettings() {
           <div className="mt-2 grid gap-4 sm:grid-cols-3">
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-teal-700" checked={cp.in_app} onChange={(e) => setCat(c, { in_app: e.target.checked })} />In-app</label>
             <div><Label htmlFor={`em-${c}`}>Email</Label><Select id={`em-${c}`} value={cp.email} onChange={(e) => setCat(c, { email: e.target.value as DeliveryFrequency })}>{(Object.keys(FREQ_LABEL) as DeliveryFrequency[]).map((f) => <option key={f} value={f}>{FREQ_LABEL[f]}</option>)}</Select></div>
-            <div><label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-teal-700" checked={cp.push} onChange={(e) => setCat(c, { push: e.target.checked })} />Push</label><p className="mt-1 text-xs text-navy-600">Push notifications are delivered through the TRUVEXA mobile app.</p></div>
+            <div><label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-teal-700" checked={cp.push} onChange={(e) => setCat(c, { push: e.target.checked })} />Push</label><p className="mt-1 text-xs text-navy-600">Push notifications are delivered through the Truveliq mobile app.</p></div>
           </div>
         </fieldset>); })}
       <div className="max-w-sm"><Label htmlFor="tz">Timezone (for digests)</Label><Input id="tz" value={p.timezone ?? ""} onChange={(e) => setP({ ...p, timezone: e.target.value || null })} placeholder={tz || "e.g. Europe/London"} />{tz && !p.timezone && <button type="button" className="mt-1 text-xs font-semibold text-teal-800 underline" onClick={() => setP({ ...p, timezone: tz })}>Use my browser’s timezone ({tz})</button>}</div>

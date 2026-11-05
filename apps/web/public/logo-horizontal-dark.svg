@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-label="Truveliq">
+  
+  <defs><linearGradient id="g" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#00A88E"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs>
+  <path d="M32 3.5 56.5 12v18.2c0 15-10 25.3-24.5 30.3C17.5 55.500 7.500 45.200 7.500 30.200V12Z" fill="url(#g)"/>
+  <path d="M32 3.5 56.5 12v18.2c0 15-10 25.3-24.5 30.3V3.5Z" fill="#fff" fill-opacity=".07"/>
+  <path d="M19.500 32.500 28 41l16.500-18.500" fill="none" stroke="#fff" stroke-width="5.200" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="44" font-family="'Inter','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="36" font-weight="700" letter-spacing="-0.8" fill="#FFFFFF">Truveliq</text>
+</svg>

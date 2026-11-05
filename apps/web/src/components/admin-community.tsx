@@ -13,7 +13,7 @@ export function AdminCommunity() {
   const me = useAsync<UserProfile>(() => api.me(), []);
   if (me.loading) return <Loading label="Checking permissions…" />;
   if (me.error || !me.data) return <ErrorBox error={me.error} onRetry={me.reload} />;
-  if (me.data.role !== "admin" && me.data.role !== "reviewer") return <Notice tone="warn"><strong>Not authorized.</strong> This area is for TRUVEXA admins and reviewers.</Notice>;
+  if (me.data.role !== "admin" && me.data.role !== "reviewer") return <Notice tone="warn"><strong>Not authorized.</strong> This area is for Truveliq admins and reviewers.</Notice>;
   return (
     <div>
       <p className="mb-4 text-sm"><Link href="/admin" className="font-semibold text-teal-800 underline">← Admin console</Link></p>

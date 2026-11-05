@@ -40,7 +40,7 @@ export function HeroUrlForm() {
           />
         </div>
         <Button type="submit" size="lg" className="w-full sm:w-auto">
-          Check a Health Claim <ArrowRight className="h-4 w-4" aria-hidden />
+          Check Claim <ArrowRight className="h-4 w-4" aria-hidden />
         </Button>
       </div>
       {error && <p id="hero-url-error" role="alert" className="mt-2 text-sm font-medium text-red-700">{error}</p>}

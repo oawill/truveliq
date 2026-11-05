@@ -1,6 +1,6 @@
-# TRUVEXA safety policy
+# Truveliq safety policy
 
-TRUVEXA is an educational fact-checking tool, not medical advice. AI-generated analysis has not been independently clinically verified.
+Truveliq is an educational fact-checking tool, not medical advice. AI-generated analysis has not been independently clinically verified.
 
 ## Classifications
 | Value | Meaning |
@@ -20,7 +20,7 @@ TRUVEXA is an educational fact-checking tool, not medical advice. AI-generated a
 * The model may cite only ids from the retrieved set; anything else is stripped. Statements without a valid citation are moved to `assumptions`.
 * No retrieved evidence, or failed retrieval, can only yield `unsupported_insufficient` or `unable_to_assess`, never `contradicted`. `contradicted` additionally needs a cited relevant record judged as contradicting; `supported` needs cited supporting evidence (no human evidence caps at `partially_supported`).
 * No numeric "truth score" exists anywhere.
-* If no AI provider is configured, TRUVEXA reports `ai_unavailable` and produces no results.
+* If no AI provider is configured, Truveliq reports `ai_unavailable` and produces no results.
 * Claims must be verbatim quotes from the transcript.
 * WHO and NIH ODS are link-only: no records are copied or invented.
 
@@ -37,7 +37,7 @@ Reviewers/admins correct or retract. Corrections store `human_override` (who, wh
 Anyone (no login) can file a request at `POST /api/v1/personal-data-requests` (correction, removal, dispute). Admins triage (`open → in_progress → resolved/rejected`) with a recorded note, audited. Target: acknowledge promptly and resolve disputes about named individuals before further publication; removal requests are honoured where legally required. Users can export (`GET /me/export`) and delete (`DELETE /me`) their data. Label images are never stored; transcripts supplied by users are stored with their analysis and deleted with it.
 
 ## No affiliation
-NIH, WHO, FDA, PubMed/NCBI, ClinicalTrials.gov, GMC, MDCN and others are referenced as public information sources. TRUVEXA is not affiliated with, endorsed by, or sponsored by them, and their inclusion is not an endorsement.
+NIH, WHO, FDA, PubMed/NCBI, ClinicalTrials.gov, GMC, MDCN and others are referenced as public information sources. Truveliq is not affiliated with, endorsed by, or sponsored by them, and their inclusion is not an endorsement.
 
 ## Community Evidence Network (Phase 2)
 * Stories are not evidence. Every public experience carries a testimonial notice; the community summary is computed only from real stored published experiences, always shows the "self-selected, not a clinical success rate" caveat, sets `small_sample=true` below 10, and the API never ranks supplements or posts by positivity or count (directory order is alphabetical or search relevance).
@@ -48,7 +48,7 @@ NIH, WHO, FDA, PubMed/NCBI, ClinicalTrials.gov, GMC, MDCN and others are referen
 * Not affiliated: NIH ODS, NCCIH, FDA, MHRA, NAFDAC, WHO and PubMed are referenced as public sources, not endorsements.
 
 ## Evidence Watch (Phase 3)
-* A new publication never changes a published classification or assessment. It creates a neutral `ResearchUpdate` ("A new study was published; this does not by itself change TRUVEXA's assessment") and, only when AI-assisted appraisal finds a material difference and cites retrieved records, a `pending_clinical_review` version that a human reviewer must approve (with a note). Old versions are kept as `superseded`; without an AI key no appraisal is produced and the update says so.
+* A new publication never changes a published classification or assessment. It creates a neutral `ResearchUpdate` ("A new study was published; this does not by itself change Truveliq's assessment") and, only when AI-assisted appraisal finds a material difference and cites retrieved records, a `pending_clinical_review` version that a human reviewer must approve (with a note). Old versions are kept as `superseded`; without an AI key no appraisal is produced and the update says so.
 * No source is reported as monitored unless a real ingestion run succeeded; otherwise `pending` (with the reason) or `error`.
 * Safety alerts come from official notices only. Matching is conservative: `verified` requires an exact product name and manufacturer; similar names are never merged; `possible_name_match` is always shown as unverified. Alerts expire or are superseded and safety items are prioritized over research in lists, digests and notifications. Notifications give no medical advice.
 * Email is off until the user opts in; every opt-out is respected per category; deliveries are logged and never marked sent without a provider confirmation.

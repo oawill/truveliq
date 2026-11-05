@@ -60,7 +60,7 @@ export function MyStories() {
       <Dialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
         <DialogContent>
           <DialogTitle>Delete this story?</DialogTitle>
-          <DialogDescription>It will be removed from TRUVEXA and its content scrubbed. This can’t be undone.</DialogDescription>
+          <DialogDescription>It will be removed from Truveliq and its content scrubbed. This can’t be undone.</DialogDescription>
           {err && <p role="alert" className="mt-3 text-sm text-red-700">{err}</p>}
           <div className="mt-4 flex gap-2"><Button variant="destructive" onClick={del} disabled={busy}>{busy ? "Deleting…" : "Delete permanently"}</Button><Button variant="ghost" onClick={() => setDeleting(null)}>Cancel</Button></div>
         </DialogContent>

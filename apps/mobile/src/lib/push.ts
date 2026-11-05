@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 import * as Device from "expo-device";
 import * as Notifications from "expo-notifications";
-import type { TruvexaClient } from "@truvexa/shared";
+import type { TruveliqClient } from "@truvexa/shared";
 import { secureStorage } from "./storage";
 
 const TOKEN_KEY = "truvexa.push_token";
@@ -19,14 +19,14 @@ export function configureNotificationHandler() {
 }
 
 /** Only call from an explicit user action: this triggers the OS permission prompt. */
-export async function enablePush(api: TruvexaClient): Promise<PushResult> {
+export async function enablePush(api: TruveliqClient): Promise<PushResult> {
   if (Platform.OS === "web") return { ok: false, reason: "web", message: "Push notifications are only available in the iOS and Android apps." };
   if (!Device.isDevice) return { ok: false, reason: "simulator", message: "Push notifications need a physical device. Simulators and emulators can't receive them." };
   if (!EAS_PROJECT_ID) return { ok: false, reason: "no_project_id", message: "Push needs EAS credentials configured for this build (EXPO_PUBLIC_EAS_PROJECT_ID, plus APNs/FCM keys). It isn't set up here, so push is unavailable." };
   try {
     if (Platform.OS === "android") {
       // eslint-disable-next-line import/namespace -- exported at runtime; lint resolver misses re-export
-      await Notifications.setNotificationChannelAsync("default", { name: "Default", importance: Notifications.AndroidImportance.DEFAULT });
+      await Notifications.setNotificationChannelAsync("default", { name: "Truveliq", importance: Notifications.AndroidImportance.DEFAULT });
     }
     let { status } = await Notifications.getPermissionsAsync();
     if (status !== "granted") status = (await Notifications.requestPermissionsAsync()).status;
@@ -45,7 +45,7 @@ export async function hasRegisteredPushToken(): Promise<boolean> {
 }
 
 /** Best-effort: unregister this device's token (used on sign-out and when push is switched off). */
-export async function disablePush(api: TruvexaClient): Promise<void> {
+export async function disablePush(api: TruveliqClient): Promise<void> {
   const token = await secureStorage.getItem(TOKEN_KEY);
   if (!token) return;
   try { await api.removePushToken(token); } catch { /* server may be unreachable; token is dropped locally either way */ }

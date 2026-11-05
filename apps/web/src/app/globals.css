@@ -4,8 +4,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-white text-navy-900 antialiased; }
-  :focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+  body { @apply bg-white text-brand-ink antialiased; }
+  :focus-visible { outline: 2px solid #007A68; outline-offset: 2px; }
   h1, h2, h3 { text-wrap: balance; }
 }
 
@@ -20,7 +20,7 @@
 
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 100;
-  background: #0b1f3a; color: #fff; padding: 0.75rem 1rem; border-radius: 0 0 0.75rem 0;
+  background: #0B1F3B; color: #fff; padding: 0.75rem 1rem; border-radius: 0 0 0.75rem 0;
 }
 .skip-link:focus { left: 0; }
 

@@ -1,5 +1,5 @@
 /**
- * TRUVEXA shared API types. JSON field names are snake_case and MUST match
+ * Truveliq shared API types. JSON field names are snake_case and MUST match
  * apps/api Pydantic models and docs/api-contracts.md.
  */
 
@@ -63,7 +63,7 @@ export interface EvidenceCitation {
   sample_size: number | null;
   key_findings: string | null;
   limitations: string | null;
-  /** ISO timestamp when TRUVEXA retrieved this record from the source. */
+  /** ISO timestamp when Truveliq retrieved this record from the source. */
   retrieved_at: string;
   /** True only if the record was actually fetched from the source by the API. */
   verified_retrieved: boolean;

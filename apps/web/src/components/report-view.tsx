@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/env";
 import { ClassificationBadge, CredentialBadge, HarmBadge } from "./claim-badges";
 import { CitationItem } from "./citation-list";
 import { Notice } from "./states";
+import { ShieldMark } from "./logo";
 import { FollowButton } from "./follow-button";
 
 function List({ title, items, icon }: { title: string; items: string[]; icon?: React.ReactNode }) {
@@ -122,7 +123,8 @@ export function ReportView({ report: initial, readOnly = false }: { report: Repo
 
   return (
     <div className="space-y-6">
-      {readOnly && <Notice>You’re viewing a report shared by a TRUVEXA user. <Link href="/signup" className="font-semibold underline">Create a free account</Link> to check your own claims.</Notice>}
+      <div className="hidden items-center gap-2 border-b border-navy-200 pb-3 print:flex"><ShieldMark className="h-6 w-6" /><span className="text-lg font-bold text-brand-navy">Truveliq</span><span className="text-sm text-navy-700">AI-generated health claim report</span></div>
+      {readOnly && <Notice>You’re viewing a report shared by a Truveliq user. <Link href="/signup" className="font-semibold underline">Create a free account</Link> to check your own claims.</Notice>}
 
       {report.retracted && (
         <div role="alert" className="print-card rounded-2xl border-2 border-red-600 bg-red-50 p-5 text-red-950">
@@ -186,7 +188,7 @@ export function ReportView({ report: initial, readOnly = false }: { report: Repo
 
       <section aria-labelledby="claims-h">
         <h2 id="claims-h" className="text-xl font-bold text-navy-900">Claims analyzed ({report.claims.length})</h2>
-        <p className="mt-1 text-sm text-navy-700">Each claim has an evidence classification and a separate potential-harm level. TRUVEXA does not produce a single “truth score”.</p>
+        <p className="mt-1 text-sm text-navy-700">Each claim has an evidence classification and a separate potential-harm level. Truveliq does not produce a single “truth score”.</p>
         <div className="mt-4 space-y-4">
           {report.claims.length === 0 && <Notice>No distinct health claims were identified in this content.</Notice>}
           {report.claims.map((c) => <ClaimCard key={c.id} claim={c} citationNumber={citationNumber} videoUrl={report.url} analysisId={readOnly ? undefined : report.id} />)}
@@ -251,7 +253,7 @@ function CorrectionDialog({ report, readOnly }: { report: Report; readOnly: bool
       });
       setDone(true);
     } catch (e2) {
-      setErr(readOnly ? "Corrections on shared reports need a TRUVEXA account. Use the corrections form instead." : errMsg(e2));
+      setErr(readOnly ? "Corrections on shared reports need a Truveliq account. Use the corrections form instead." : errMsg(e2));
     } finally { setBusy(false); }
   }
 

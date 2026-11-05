@@ -22,4 +22,16 @@ export const CREDENTIAL_LABEL: Record<CredentialStatus, string> = {
   source_unavailable: "Register unavailable",
 };
 export const MEDICAL_DISCLAIMER =
-  "TRUVEXA is an educational fact-checking tool, not medical advice. AI-generated analysis has not been independently clinically verified. Talk to a qualified healthcare professional before changing any treatment or medication.";
+  "Truveliq is an educational fact-checking tool, not medical advice. AI-generated analysis has not been independently clinically verified. Talk to a qualified healthcare professional before changing any treatment or medication.";
+
+export const BRAND = {
+  name: "Truveliq",
+  product: "Truveliq AI",
+  company: "Cicerah Technologies Limited",
+  tagline: "Question the Claim. Trust the Evidence.",
+  positioning: "AI-Powered Health Claim Verification & Evidence Intelligence",
+  colors: {
+    navy: "#0B1F3B", teal: "#00A88E", emerald: "#16A34A", blue: "#2563EB",
+    amber: "#F59E0B", red: "#DC2626", white: "#FFFFFF", surface: "#F8FAFC", text: "#0F172A",
+  },
+} as const;

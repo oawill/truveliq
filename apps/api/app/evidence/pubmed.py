@@ -121,7 +121,7 @@ class PubMedClient(EvidenceClient):
         self._delay = 0.12 if settings.ncbi_api_key else 0.36
 
     def _params(self, extra: Dict[str, Any]) -> Dict[str, Any]:
-        p = {"db": "pubmed", "tool": "truvexa"}
+        p = {"db": "pubmed", "tool": "truveliq"}
         if self.s.ncbi_email:
             p["email"] = self.s.ncbi_email
         if self.s.ncbi_api_key:
