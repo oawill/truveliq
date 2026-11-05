@@ -47,6 +47,13 @@ export default function Home() {
         <Button title="Paste from clipboard" variant="secondary" icon="clipboard" onPress={paste} />
         <Button title="Check this claim" icon="search" onPress={go} />
       </Card>
+      <Card tint>
+        <Text variant="heading" accessibilityRole="header">Real People. Real Experiences. Real Research.</Text>
+        <Text>Discover what people report about supplements and explore what independent scientific research actually shows.</Text>
+        <Button title="Explore Supplements" icon="leaf" onPress={() => router.push("/supplements")} />
+        <Button title="Share Your Experience" variant="secondary" icon="create" onPress={() => router.push("/share")} />
+      </Card>
+      <Button title="Saved reports" variant="ghost" icon="bookmark" onPress={() => router.push("/saved")} />
       <Section title="Recent analyses">
         {recents.loading ? <Loading /> : recents.error ? <Notice tone="error">{recents.error}</Notice>
           : recents.items.length === 0 ? <Text muted>Nothing yet. Paste a link above to get started.</Text>

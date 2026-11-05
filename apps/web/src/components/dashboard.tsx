@@ -24,7 +24,7 @@ export function Dashboard() {
       <div className="grid gap-4 md:grid-cols-3">
         <Tool href="/check" icon={FileSearch} title="Check a video claim" body="Paste a link and get an evidence-based report." />
         <Tool href="/verify-doctor" icon={Stethoscope} title="Verify a doctor" body="Look up a practitioner in public registers." />
-        <Tool href="/supplements" icon={Pill} title="Check a supplement" body="Ingredients, claims, and interaction cautions." />
+        <Tool href="/supplements/check" icon={Pill} title="Check a supplement" body="Ingredients, claims, and interaction cautions." />
       </div>
 
       <section aria-labelledby="recent-h">

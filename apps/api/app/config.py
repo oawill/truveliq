@@ -60,6 +60,10 @@ class Settings:
     checks_per_hour_user: int = 60
     public_posts_per_hour_ip: int = 10
     max_claims_per_analysis: int = 10
+    new_account_hold_hours: float = 24.0
+    experiences_per_hour_user: int = 5
+    experiences_per_hour_ip: int = 20
+    community_actions_per_hour_user: int = 20
     citations_per_claim: int = 8
     ai_max_retries: int = 2
 
@@ -99,6 +103,7 @@ class Settings:
             store=_s("TRUVEXA_STORE", "auto").lower(),
             sqlite_path=_s("TRUVEXA_SQLITE_PATH", str(API_ROOT / ".data" / "truvexa.db")),
             analyses_per_hour_user=_int("RATE_ANALYSES_PER_HOUR_USER", 10),
+            new_account_hold_hours=float(_s("NEW_ACCOUNT_HOLD_HOURS", "24") or 24),
             analyses_per_hour_ip=_int("RATE_ANALYSES_PER_HOUR_IP", 30),
         )
 

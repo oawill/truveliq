@@ -12,7 +12,8 @@ from . import __version__
 from .config import Settings
 from .container import Container, build_container
 from .errors import error_body, install_error_handlers
-from .routers import admin, analyses, checks, evidence, me, public
+from .routers import admin, analyses, checks, community, community_admin, evidence, me, public
+from .services.community.seeding import seed_directory
 
 log = logging.getLogger("truvexa")
 
@@ -22,6 +23,9 @@ def create_app(settings: Optional[Settings] = None, container: Optional[Containe
     for w in settings.validate_for_startup():
         log.warning(w)
     c = container or build_container(settings)
+
+    if c.store.kind in ("sqlite", "memory"):
+        seed_directory(c.store)  # directory names only; no claims/stats/citations
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -47,7 +51,7 @@ def create_app(settings: Optional[Settings] = None, container: Optional[Containe
         resp.headers.setdefault("Cache-Control", "no-store")
         return resp
 
-    for r in (public.router, analyses.router, checks.router, me.router, evidence.router, admin.router):
+    for r in (public.router, analyses.router, checks.router, me.router, evidence.router, admin.router, community.router, community_admin.router):
         app.include_router(r, prefix="/api/v1")
         app.include_router(r, prefix="/v1", include_in_schema=False)  # legacy alias
     return app

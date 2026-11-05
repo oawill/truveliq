@@ -1,12 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import type { Classification, HarmLevel, UserProfile } from "@truvexa/shared";
 import { CLASSIFICATION_LABEL, HARM_LABEL } from "@truvexa/shared";
 import { Badge, Button, Dialog, DialogContent, DialogDescription, DialogTitle, Label, Select, Tabs, TabsContent, TabsList, TabsTrigger, Textarea } from "@truvexa/ui";
 import { adminApi, api, errMsg, useAsync } from "@/lib/api";
 import { ErrorBox, Loading, Notice } from "./states";
 
-type Row = Record<string, unknown>;
+export type Row = Record<string, unknown>;
 type Page = { rows: Row[]; next: string | null; kv: Row | null };
 
 const TABS: { id: string; label: string; path: string; reviewer?: boolean }[] = [
@@ -25,7 +26,7 @@ const TABS: { id: string; label: string; path: string; reviewer?: boolean }[] = 
   { id: "monitoring", label: "Monitoring", path: "/monitoring" },
 ];
 
-function normalize(d: unknown): Page {
+export function normalize(d: unknown): Page {
   if (Array.isArray(d)) return { rows: d as Row[], next: null, kv: null };
   if (d && typeof d === "object") {
     const o = d as Row;
@@ -36,13 +37,13 @@ function normalize(d: unknown): Page {
   return { rows: [], next: null, kv: null };
 }
 
-const cell = (v: unknown): string => {
+export const cell = (v: unknown): string => {
   if (v == null) return "—";
   if (typeof v === "object") { const s = JSON.stringify(v); return s.length > 80 ? `${s.slice(0, 80)}…` : s; }
   const s = String(v);
   return s.length > 120 ? `${s.slice(0, 120)}…` : s;
 };
-const rowId = (r: Row): string => String(r.id ?? r.claim_id ?? "");
+export const rowId = (r: Row): string => String(r.id ?? r.claim_id ?? "");
 
 export function AdminConsole() {
   const me = useAsync<UserProfile>(() => api.me(), []);
@@ -56,6 +57,7 @@ export function AdminConsole() {
   return (
     <div>
       <p className="mb-4 text-sm text-navy-700">Signed in as {me.data.email} <Badge variant="neutral">{role}</Badge>. All admin writes are recorded in the audit log.</p>
+      <p className="mb-4"><Link href="/admin/community" className="text-sm font-semibold text-teal-800 underline">Community moderation dashboard →</Link></p>
       <Tabs defaultValue={tabs[0]!.id}>
         <TabsList aria-label="Admin sections" className="max-w-full">
           {tabs.map((t) => <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>)}
@@ -144,7 +146,7 @@ function Section({ tab, me }: { tab: (typeof TABS)[number]; me: UserProfile }) {
   );
 }
 
-function DataTable({ rows, actions, caption }: { rows: Row[]; actions: (r: Row) => React.ReactNode; caption: string }) {
+export function DataTable({ rows, actions, caption }: { rows: Row[]; actions: (r: Row) => React.ReactNode; caption: string }) {
   if (rows.length === 0) return <p className="rounded-xl border border-dashed border-navy-200 p-6 text-center text-sm text-navy-700">Nothing here right now.</p>;
   const keys = Array.from(new Set(rows.slice(0, 20).flatMap((r) => Object.keys(r)))).slice(0, 8);
   const hasActions = rows.some((r) => actions(r) != null);

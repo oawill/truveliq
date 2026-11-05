@@ -38,3 +38,11 @@ Anyone (no login) can file a request at `POST /api/v1/personal-data-requests` (c
 
 ## No affiliation
 NIH, WHO, FDA, PubMed/NCBI, ClinicalTrials.gov, GMC, MDCN and others are referenced as public information sources. TRUVEXA is not affiliated with, endorsed by, or sponsored by them, and their inclusion is not an endorsement.
+
+## Community Evidence Network (Phase 2)
+* Stories are not evidence. Every public experience carries a testimonial notice; the community summary is computed only from real stored published experiences, always shows the "self-selected, not a clinical success rate" caveat, sets `small_sample=true` below 10, and the API never ranks supplements or posts by positivity or count (directory order is alphabetical or search relevance).
+* Evidence strength (strong / moderate / limited / insufficient / evidence_against) describes research quality and consistency for the ingredient, not whether a user's account is true. Brands, doses and formulations are not treated as interchangeable without cited evidence. With no retrieval or no AI key, no review is produced.
+* Content advising people to stop, avoid or replace prescribed medication is rejected. Cure claims, undisclosed sponsorship, affiliate/promo content, personal attacks and private information are held for human review. Sponsorship/affiliate/incentive disclosures need details and are shown as a badge. Users never need to give a diagnosis or medication list.
+* Moderation: every action needs a note, is recorded in `moderation_actions` and `audit_logs`, and never alters the original text (author deletion is the only scrub). Reports, auto-holds and appeals follow the same trail.
+* Adverse events are stored privately and are not regulatory reports; no causation is inferred. Serious/life-threatening severity returns urgent-care wording (call the local emergency number); no medical advice is given. Reporting links (FDA MedWatch / Safety Reporting Portal, MHRA Yellow Card, NAFDAC, generic WHO reference) must be re-verified before launch.
+* Not affiliated: NIH ODS, NCCIH, FDA, MHRA, NAFDAC, WHO and PubMed are referenced as public sources, not endorsements.

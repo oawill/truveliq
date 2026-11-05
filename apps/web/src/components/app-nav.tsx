@@ -9,7 +9,9 @@ const LINKS = [
   { href: "/history", label: "History" },
   { href: "/saved", label: "Saved" },
   { href: "/verify-doctor", label: "Doctor check" },
+  { href: "/supplements/check", label: "Supplement checker" },
   { href: "/supplements", label: "Supplements" },
+  { href: "/community", label: "Community" },
   { href: "/settings", label: "Settings" },
 ];
 

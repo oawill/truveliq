@@ -1,4 +1,5 @@
 import type * as T from "./types";
+import type * as C from "./community";
 
 export interface ClientOptions {
   baseUrl: string;
@@ -49,6 +50,18 @@ export function createClient(opts: ClientOptions) {
     checkCredential: (b: T.CredentialCheckRequest) => req<T.CredentialCheckResponse>("POST", "/api/v1/credentials/verify", b),
     checkSupplement: (b: T.SupplementCheckRequest) => req<T.SupplementReport>("POST", "/api/v1/products/check", b),
     submitPersonalDataRequest: (b: T.PersonalDataRequest) => req<void>("POST", "/api/v1/personal-data-requests", b),
+    // ---- Phase 2: Community Evidence Network ----
+    listSupplements: (q?: string, cursor?: string) => req<T.Paginated<C.SupplementSummary>>("GET", `/api/v1/supplements?${new URLSearchParams({ ...(q ? { q } : {}), ...(cursor ? { cursor } : {}) })}`),
+    getSupplement: (slug: string) => req<C.SupplementProfile>("GET", `/api/v1/supplements/${encodeURIComponent(slug)}`),
+    listSupplementExperiences: (slug: string, outcome?: C.ExperienceOutcome, cursor?: string) => req<T.Paginated<C.Experience>>("GET", `/api/v1/supplements/${encodeURIComponent(slug)}/experiences?${new URLSearchParams({ ...(outcome ? { outcome } : {}), ...(cursor ? { cursor } : {}) })}`),
+    listCommunityFeed: (cursor?: string, outcome?: C.ExperienceOutcome) => req<T.Paginated<C.Experience>>("GET", `/api/v1/community/experiences?${new URLSearchParams({ ...(cursor ? { cursor } : {}), ...(outcome ? { outcome } : {}) })}`),
+    createExperience: (b: C.ExperienceInput) => req<C.MyExperience>("POST", "/api/v1/community/experiences", b),
+    myExperiences: () => req<C.MyExperience[]>("GET", "/api/v1/community/my-experiences"),
+    updateExperience: (id: string, b: Partial<C.ExperienceInput>) => req<C.MyExperience>("PATCH", `/api/v1/community/experiences/${id}`, b),
+    deleteExperience: (id: string) => req<void>("DELETE", `/api/v1/community/experiences/${id}`),
+    reportExperience: (id: string, b: Omit<C.CommunityReportInput, "experience_id">) => req<void>("POST", `/api/v1/community/experiences/${id}/report`, b),
+    reportAdverseEvent: (b: C.AdverseEventInput) => req<C.AdverseEventResponse>("POST", "/api/v1/community/adverse-events", b),
+    safetyGuidance: (country: string) => req<C.SafetyGuidance>("GET", `/api/v1/community/safety-guidance?country=${encodeURIComponent(country)}`),
     me: () => req<T.UserProfile>("GET", "/api/v1/me"),
     updatePreferences: (b: Partial<T.NotificationPreferences>) => req<T.UserProfile>("PATCH", "/api/v1/me/preferences", b),
     exportMyData: () => req<unknown>("GET", "/api/v1/me/export"),

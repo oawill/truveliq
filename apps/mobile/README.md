@@ -24,6 +24,12 @@ Planned design only; do not assume it works.
 - **Android**: an `intent-filter` for `ACTION_SEND` with `text/plain` on the main activity (config plugin), extracting the URL from `EXTRA_TEXT` and routing to `/check`.
 Until then, users paste a link or use the deep link above.
 
+## Community Evidence Network (Phase 2)
+Tabs: Home, Community, History, Tools, Profile (Saved is a hidden tab, reachable from Home and History). Community hub links to: Explore supplements (`/supplements`, alphabetical or search order, no popularity ranking), Supplement details (`/supplements/[slug]`), Community experiences (`/feed`), Share my experience (`/share`, also edit via `?id=`), My submissions (`/my-submissions`), Safety and research (`/safety`). Home has the "Real People. Real Experiences. Real Research." section. Nothing is fabricated: all content comes from the API, with honest empty states.
+- These screens are inside the signed-in app (the API endpoints are public, but the app requires sign-in).
+- The `website` honeypot is always sent empty; there is no UI for it.
+- The general feed has no server-side outcome filter, so the outcome filter is applied client-side to loaded items there (server-side when a supplement is selected).
+
 ## Notes / known gaps
 - Web preview works for layout checks only; PDF uses expo-print (native share sheet on devices).
 - Shared-report links are built as `${EXPO_PUBLIC_SITE_URL}/shared/<token>` and legal links as `/privacy`, `/terms`, `/medical-disclaimer`; confirm these match the website routes.

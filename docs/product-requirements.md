@@ -30,3 +30,28 @@ Landmarks, skip link, visible focus rings, labelled controls, aria-live progress
 - Admin request/response shapes for `/admin/*` are not typed in the contract; tables render generically and action payloads (user patch, decision `{decision, classification?, harm_level?, reviewer_note}`, assign `{reviewer_id}`, correction status) are best-guess.
 - Display name cannot be edited (no endpoint). Payments are not implemented.
 - Legal text is a draft. No automated tests beyond typecheck, lint, build.
+
+---
+
+# Phase 2 — Community Evidence Network (web)
+
+Contract: Phase 2 section of `docs/api-contracts.md` and `packages/shared/src/community.ts`.
+
+## Routes added or changed
+- `/supplements` — public, searchable supplement directory (links prominently to the checker). The Phase 1 checker moved to `/supplements/check` (login required); header/footer/dashboard/app-nav/middleware/sitemap updated.
+- `/supplements/[slug]` — public profile: ingredients, common products (not interchangeable), marketed uses, evidence by outcome with an EvidenceStrength badge and applicability note, safety concerns, medication interactions (cautions only), regulatory warnings, community summary, citations, last review date, safety-report entry point. If no evidence review has run, an honest "Evidence review not yet run" state is shown. An "AI-generated, not independently clinically verified" label shows unless `review_status` is `human_reviewed`.
+- `/community` — published feed with supplement and outcome filters, testimonial notice on every card, disclosure badge, ingredient-level evidence badge, report-this-story. Date order only: no rankings, stars or "top rated".
+- `/community/share` (login) — structured form with honeypot `website`, label upload check (type/size, base64), disclosure, anonymous toggle, two required consents; handles `dangerous_advice` (text kept), duplicate (409), and published vs held-for-review.
+- `/community/my-stories` (login) — status, moderation note, screening flags, edit, delete with confirmation.
+- `/community/guidelines`, `/community/safety` (public page; submitting needs login; urgent-help notice always visible, repeated for serious/life-threatening).
+- `/admin/community` (reviewer/admin) — queue with screening flags and moderate (approve/reject/remove/restore, required note), user reports, adverse-event reports, moderation history. Linked from `/admin`.
+- Homepage section "Real People. Real Experiences. Real Research."; Community added to header and footer.
+
+## Rules enforced in UI
+Community numbers always carry the self-selected caveat; percentages only when `small_sample` is false; duration distribution shown as labelled bars with text counts; empty states say "No experiences yet"; no demo or fabricated stories, stats or citations.
+
+## Known gaps
+- The experience feed endpoint has no outcome filter; the outcome filter is applied client-side on the general feed (server-side when a supplement is chosen).
+- Supplement filter options come from the first directory page only.
+- Admin report PATCH statuses (`in_review`/`resolved`/`dismissed`) and generic tables for reports, adverse events and history are best-guess pending typed admin shapes.
+- Edit form cannot prefill `ingredients` (not returned by the API) and requires consents again.

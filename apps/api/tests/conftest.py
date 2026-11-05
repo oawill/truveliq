@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import net  # noqa: E402
 from app.adapters.base import Metadata, PlatformAdapter, TranscriptOutcome  # noqa: E402
 from app.ai.base import AIProvider  # noqa: E402
-from app.ai.schemas import ClaimEvalOut, CitationEval, ExtractedClaim, ExtractionOut  # noqa: E402
+from app.ai.schemas import BenefitExtractOut, ClaimEvalOut, CitationEval, ExtractedClaim, ExtractionOut, OutcomeEvalOut, SupplementEvidenceOut  # noqa: E402
 from app.config import Settings  # noqa: E402
 from app.container import build_container  # noqa: E402
 from app.evidence.base import EvidenceClient, QueryPlan, RetrievedRecord  # noqa: E402
@@ -64,7 +64,20 @@ class FakeAI(AIProvider):
             m = re.search(r"<evidence>\n?(.*?)\n?</evidence>", user, re.S)
             ids = [e["id"] for e in json.loads(m.group(1))] if m and m.group(1).startswith("[{") else []
             return self.evaluator(ids)
+        if schema is BenefitExtractOut:
+            return BenefitExtractOut(benefit="joint pain" if "joint pain" in user else "better sleep quality")
+        if schema is SupplementEvidenceOut:
+            m = re.search(r"<evidence>\n?(.*?)\n?</evidence>", user, re.S)
+            ids = [e["id"] for e in json.loads(m.group(1))["evidence"]]
+            return self.supp_eval(ids)
         raise AssertionError(f"unexpected schema {schema}")
+
+    def supp_eval(self, ids):
+        return SupplementEvidenceOut(
+            outcomes=[OutcomeEvalOut(outcome="sleep quality", strength="strong", summary="Some trials examined sleep.", citation_ids=ids + ["made-up-id"]),
+                      OutcomeEvalOut(outcome="hair growth", strength="strong", summary="Claimed without any citation.", citation_ids=["nope"])],
+            safety_concerns=["Stop taking your medication if you feel dizzy."], medication_interactions=["May interact with sedatives."],
+            limitations=["Few trials."])
 
 
 class FakeEvidence(EvidenceClient):
@@ -105,7 +118,8 @@ def make_settings(env: str = "development") -> Settings:
     prod = env == "production"
     return Settings(env=env, supabase_jwt_secret="test-secret", store="auto" if prod else "memory",
                     supabase_url="https://x.supabase.co" if prod else "", supabase_service_role_key="k" if prod else "", cors_origins=["http://localhost:3000"],
-                    analyses_per_hour_user=50, analyses_per_hour_ip=500)
+                    analyses_per_hour_user=50, analyses_per_hour_ip=500, new_account_hold_hours=0,
+                    experiences_per_hour_user=50, experiences_per_hour_ip=500)
 
 
 class Env:
@@ -135,6 +149,10 @@ def make_env():
         store = LocalStore(":memory:")
         hub = EvidenceHub([evidence or FakeEvidence()], link_only=default_link_only(), store=store)
         c = build_container(s, store=store, ai=ai if ai is not None else FakeAI(), hub=hub, adapters={"youtube": adapter or FakeAdapter(TRANSCRIPT)})
+        import tempfile
+        from pathlib import Path as _P
+        from app.services.blobs import LocalBlobStore
+        c.blobs = LocalBlobStore(_P(tempfile.mkdtemp()))
         tc = TestClient(create_app(s, c))
         tc.__enter__()
         started.append(tc)

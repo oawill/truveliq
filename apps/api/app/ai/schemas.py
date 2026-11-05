@@ -88,3 +88,28 @@ class SupplementEvalOut(BaseModel):
     ingredients: List[IngredientEvalOut] = Field(default_factory=list)
     benefits: List[BenefitOut] = Field(default_factory=list)
     regulatory_warnings: List[str] = Field(default_factory=list)
+
+
+# ---- Phase 2: supplement evidence matching ----
+Strength = Literal["strong", "moderate", "limited", "insufficient", "evidence_against"]
+
+
+class OutcomeEvalOut(BaseModel):
+    outcome: str = Field(description="health outcome studied, e.g. 'sleep quality'")
+    strength: Strength
+    summary: str
+    applicability_note: Optional[str] = Field(default=None, description="dose / formulation / population caveats")
+    citation_ids: List[str] = Field(default_factory=list)
+
+
+class SupplementEvidenceOut(BaseModel):
+    outcomes: List[OutcomeEvalOut] = Field(default_factory=list)
+    safety_concerns: List[str] = Field(default_factory=list)
+    medication_interactions: List[str] = Field(default_factory=list, description="cautions only; never instructions")
+    regulatory_warnings: List[str] = Field(default_factory=list)
+    limitations: List[str] = Field(default_factory=list)
+
+
+class BenefitExtractOut(BaseModel):
+    benefit: str = Field(description="the health benefit or purpose the user describes, as a short neutral phrase (max 12 words)")
+    ingredients: List[str] = Field(default_factory=list)

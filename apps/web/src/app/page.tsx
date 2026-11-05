@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 import { Button } from "@truvexa/ui";
 import { HeroUrlForm } from "@/components/url-form";
 import { SampleReport } from "@/components/sample-report";
-import { ClassificationLegend, EvidenceStrip, Features, FinalCta, HowItWorks, PlatformsStrip } from "@/components/landing";
+import { ClassificationLegend, CommunityHome, EvidenceStrip, Features, FinalCta, HowItWorks, PlatformsStrip } from "@/components/landing";
 
 export const metadata: Metadata = {
   title: { absolute: "TRUVEXA — Question the Claim. Trust the Evidence." },
@@ -41,6 +41,7 @@ export default function HomePage() {
       <HowItWorks />
       <Features />
       <ClassificationLegend />
+      <CommunityHome />
       <FinalCta />
     </>
   );

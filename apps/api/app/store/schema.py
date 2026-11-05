@@ -54,6 +54,26 @@ TABLES: Dict[str, List[str]] = {
     "evidence_sources": ["id", "name", "kind", "homepage", "status", "last_checked_at", "latency_ms", "note"],
     "usage_events": ["id", "user_id", "kind", "meta", "created_at"] + _RET,
     "subscriptions": ["id", "user_id", "plan", "status", "provider", "provider_ref", "current_period_end", "created_at", "updated_at"],
+    # ---- Phase 2: Community Evidence Network ----
+    "supplements": ["id", "slug", "name", "aliases", "category", "typical_marketed_uses", "review_status", "last_evidence_review",
+                    "created_at", "updated_at", "deleted_at"],
+    "supplement_ingredients": ["id", "supplement_id", "name", "created_at"],
+    "supplement_products": ["id", "supplement_id", "name", "created_at", "deleted_at"],
+    "supplement_evidence": ["id", "supplement_id", "evidence_by_outcome", "safety_concerns", "medication_interactions", "regulatory_warnings",
+                            "limitations", "citations", "review_status", "ai_provider", "analysis_version", "created_at", "updated_at"],
+    "evidence_review_history": ["id", "supplement_id", "run_by", "status", "message", "ai_provider", "retrieved_count", "snapshot", "created_at"],
+    "supplement_experiences": [
+        "id", "author_id", "supplement_id", "supplement_slug", "supplement_name", "product_name", "ingredients_text", "reason_for_use",
+        "duration", "dosage", "frequency", "outcome", "description", "side_effects", "other_changes", "display_anonymously",
+        "consent_public_display", "consent_privacy_ack", "status", "moderation_note", "screening_flags", "text_hash", "evidence_note",
+        "label_image_path", "created_at", "updated_at", "published_at", "deleted_at",
+    ],
+    "experience_outcomes": ["id", "experience_id", "outcome", "duration", "has_side_effects", "side_effects", "other_changes", "created_at"],
+    "experience_disclosures": ["id", "experience_id", "type", "details", "created_at"],
+    "experience_adverse_events": ["id", "author_id", "experience_id", "supplement_slug", "supplement_name", "description", "severity",
+                                  "country", "seen_clinician", "created_at", "deleted_at"],
+    "community_reports": ["id", "reporter_id", "experience_id", "reason", "details", "status", "note", "resolved_by", "created_at", "updated_at"],
+    "moderation_actions": ["id", "experience_id", "actor_id", "action", "note", "before_state", "after_state", "created_at"],
     "evidence_embeddings": ["id", "source", "source_record_id", "content_hash", "content", "embedding", "created_at"],
 }
 

@@ -38,3 +38,23 @@ SUPP_SYSTEM = (
     "possible_interactions are CAUTIONS to discuss with a clinician/pharmacist; never diagnose, never advise starting, stopping or changing any medication. "
     "Never use 'contradicted' without a directly relevant cited record. No numeric scores."
 )
+
+SUPP_EVIDENCE_SYSTEM = (
+    "You review retrieved research records about ONE dietary supplement (by ingredient) for an evidence directory. "
+    + GUARD
+    + "Rules:\n"
+    "- Cite ONLY ids present in <evidence>. Never invent studies, statistics, authors or URLs.\n"
+    "- Evaluate per health outcome: human vs animal/in-vitro, sample size, consistency across records, and whether dose/formulation/population apply. "
+    "Evidence is for the INGREDIENT; brands, doses and formulations are NOT interchangeable unless a cited record studied them. Say so in applicability_note.\n"
+    "- strength describes the quality and consistency of research, never whether anyone's personal story is true. "
+    "'strong' needs multiple consistent human studies incl. systematic reviews/RCTs; 'evidence_against' needs cited human evidence of no effect or harm; "
+    "use 'insufficient' when records are few, animal-only, off-topic or inconsistent.\n"
+    "- safety_concerns / medication_interactions / regulatory_warnings must come from cited records or be omitted; interactions are cautions to discuss with a clinician or pharmacist; "
+    "never advise starting, stopping or changing medication. No numeric scores."
+)
+
+BENEFIT_SYSTEM = (
+    "You extract, from a user's supplement story, the health benefit or purpose they describe and any ingredients they mention. "
+    + GUARD
+    + "Do not judge truth. Return a short neutral phrase."
+)

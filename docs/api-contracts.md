@@ -58,3 +58,43 @@ List endpoints return `Paginated<T>` (`{items, next_cursor}`) except `/evidence-
 * `POST /admin/reports/{id}/correct` `{claim_id, classification?, harm_level?, explanation?, reviewer_note}`; `POST /admin/reports/{id}/retract` `{note}` (reviewer or admin).
 * `PATCH /admin/users/{id}` any of `{role, plan, suspended}`; `PATCH /admin/corrections/{id}` and `/admin/personal-data-requests/{id}` `{status: open|in_progress|resolved|rejected, resolution_note?}`.
 * `GET /admin/audit-logs?target_id=&cursor=`; `GET /admin/jobs?status=`.
+
+---
+# Phase 2 — Community Evidence Network (all under `/api/v1`)
+Types: `packages/shared/src/community.ts`. The Phase 1 supplement *checker* stays at `POST /products/check` (legacy alias `POST /supplements/check` is unchanged). Reserved supplement slugs: `check`.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | /supplements?q=&cursor= | Public. Directory search (name, alias, ingredient). `Paginated<SupplementSummary>` |
+| GET | /supplements/{slug} | Public. `SupplementProfile`. Evidence fields are empty / `review_status: none` until an evidence review has actually run. |
+| POST | /supplements/{slug}/refresh-evidence | admin/reviewer. Runs retrieval + evaluation, records `evidence_review_history`. |
+| GET | /supplements/{slug}/experiences?outcome=&cursor= | Public. Published experiences only. |
+| GET | /community/experiences?cursor= | Public feed, published only. |
+| POST | /community/experiences | Auth. `ExperienceInput` → `MyExperience` (status `published` or `pending_review`; may be 422 `dangerous_advice` rejected outright; 409 `duplicate`). |
+| GET | /community/my-experiences | Auth. Own, all statuses. |
+| PATCH/DELETE | /community/experiences/{id} | Owner only (403/404 otherwise). Edits re-run screening; delete = soft delete + content scrub. |
+| POST | /community/experiences/{id}/report | Auth. `CommunityReportInput` (id in path). |
+| POST | /community/adverse-events | Auth. `AdverseEventInput` → `AdverseEventResponse`. No causation is inferred. |
+| GET | /community/safety-guidance?country= | Public. `SafetyGuidance` per jurisdiction (US: FDA MedWatch / Safety Reporting Portal). |
+| GET | /admin/community/queue?status= | admin/reviewer. `ModerationQueueItem[]` (default pending_review). |
+| POST | /admin/community/experiences/{id}/moderate | admin/reviewer. `ModerationDecisionInput` (note required); writes moderation_actions + audit_logs. |
+| GET/PATCH | /admin/community/reports(/{id}) | User reports of experiences; PATCH `{status, note}`. |
+| GET | /admin/community/adverse-events | Adverse-event submissions. |
+| GET | /admin/community/actions | Moderation history. |
+
+## Phase 2 invariants
+- No fabricated stats or citations: community counts are computed only from real stored published experiences; evidence citations only from real retrieval (`verified_retrieved`).
+- Evidence strength describes research quality, never the truthfulness of a user's story. Ingredient-level vs brand-specific evidence is distinguished (`ingredient_level_only`).
+- Community summary always carries the self-selected caveat; no percentages when `small_sample`; no rankings by testimonial count/positivity.
+- Content advising abandoning prescribed medication is rejected; cure claims, affiliate links/promo codes without disclosure, personal attacks, and PII are flagged → `pending_review`.
+- Duplicate (same author+supplement+near-identical text), honeypot (`website`), rate limit, account-age checks.
+- Public responses never include author_id, email, label image, or hidden/pending content.
+
+## Phase 2 backend notes (apps/api)
+* `GET /community/experiences?outcome=&cursor=` and `GET /supplements/{slug}/experiences?outcome=&cursor=` accept `outcome`; newest first, published only.
+* `PATCH /admin/community/reports/{id}` body `{status: "open"|"in_review"|"resolved"|"dismissed", note?}`; `GET /admin/community/reports?status=`, `/adverse-events`, `/actions`, `/queue?status=` return JSON arrays.
+* `MyExperience` also has `ingredients: string | null` (author-provided ingredients text); public `Experience` does not.
+* `POST /community/experiences` -> 201 (`published` or `pending_review`); errors: 422 `dangerous_advice`, `consent_required`, `disclosure_details_required`, `invalid_submission` (honeypot), `invalid_image`; 409 `duplicate`; 429 `rate_limited`.
+* `POST /supplements/{slug}/refresh-evidence` returns `{id, status, message, retrieved_count, ai_provider, created_at, profile}`; status is `completed | no_ai | no_records | retrieval_failed | evaluation_failed`.
+* `GET /community/safety-guidance?country=&severity=` (severity optional; `serious`/`life_threatening` returns urgent-care wording).
+* Moderation `POST /admin/community/experiences/{id}/moderate` `{action: approve|reject|remove|restore, note}` returns `ModerationQueueItem`; `restore` returns an item to the status it had before removal/rejection.

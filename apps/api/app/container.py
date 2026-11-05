@@ -9,6 +9,8 @@ from .ai import AIProvider, build_ai
 from .config import Settings
 from .evidence.hub import EvidenceHub, build_hub
 from .ratelimit import RateLimiter
+from .services.blobs import BlobStore, build_blobs
+from .services.community.evidence_match import EvidenceMatcher
 from .services.credentials import CredentialService, build_credential_service
 from .services.jobs import InProcessJobRunner, JobRunner
 from .services.pipeline import Pipeline
@@ -28,6 +30,8 @@ class Container:
     credentials: CredentialService
     supplements: SupplementService
     limiter: RateLimiter
+    matcher: EvidenceMatcher = None  # type: ignore[assignment]
+    blobs: BlobStore = None  # type: ignore[assignment]
 
 
 def build_container(settings: Settings, store: Optional[Store] = None, ai: Optional[AIProvider] = None,
@@ -38,4 +42,5 @@ def build_container(settings: Settings, store: Optional[Store] = None, ai: Optio
     adapters = adapters or build_adapters(settings)
     pipeline = Pipeline(store, ai, hub, adapters, settings)
     return Container(settings, store, ai, hub, adapters, pipeline, InProcessJobRunner(pipeline.run), build_credential_service(),
-                     SupplementService(ai, hub, settings), RateLimiter())
+                     SupplementService(ai, hub, settings), RateLimiter(),
+                     EvidenceMatcher(store, ai, hub, settings), build_blobs(settings))

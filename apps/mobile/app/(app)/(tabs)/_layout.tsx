@@ -16,8 +16,10 @@ export default function TabsLayout() {
       headerShadowVisible: false, headerTitleStyle: { color: colors.navy }, sceneStyle: { backgroundColor: colors.bg },
     }}>
       <Tabs.Screen name="index" options={tab("Home", "home", "home-outline")} />
+      <Tabs.Screen name="community" options={tab("Community", "people", "people-outline")} />
       <Tabs.Screen name="history" options={tab("History", "time", "time-outline")} />
-      <Tabs.Screen name="saved" options={tab("Saved", "bookmark", "bookmark-outline")} />
+      {/* Saved stays routable; reached from History and Home. */}
+      <Tabs.Screen name="saved" options={{ href: null, title: "Saved" }} />
       <Tabs.Screen name="tools" options={tab("Tools", "construct", "construct-outline")} />
       <Tabs.Screen name="profile" options={tab("Profile", "person", "person-outline")} />
     </Tabs>
