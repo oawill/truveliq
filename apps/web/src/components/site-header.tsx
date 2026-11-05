@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@truvexa/ui";
 import { Logo } from "./logo";
+import { NotificationBell } from "./notification-bell";
 import { signOut, useSessionEmail } from "@/lib/auth";
 
 const NAV = [
@@ -58,7 +59,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">{authButtons}</div>
+        <div className="hidden items-center gap-2 lg:flex"><NotificationBell />{authButtons}</div>
+        <span className="ml-auto lg:hidden"><NotificationBell /></span>
         <button
           type="button"
           className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy-900 hover:bg-navy-50 lg:hidden"

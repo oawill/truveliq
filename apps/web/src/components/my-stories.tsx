@@ -7,6 +7,7 @@ import { api, errMsg, useAsync } from "@/lib/api";
 import { DURATION_LABEL, OUTCOME_LABEL, STATUS_LABEL } from "@/lib/community";
 import { fmtDate } from "@/lib/format";
 import { ExperienceForm } from "./experience-form";
+import { FollowUpDialog, HistoryToggle } from "./follow-up";
 import { Empty, ErrorBox, Loading, Notice } from "./states";
 
 const SV = { published: "success", pending_review: "warning", rejected: "danger", removed: "danger" } as const;
@@ -37,7 +38,7 @@ export function MyStories() {
     <>
       <ul className="space-y-4">
         {data.map((s) => (
-          <li key={s.id} className="rounded-2xl border border-navy-100 bg-white p-5 shadow-card">
+          <li key={s.id} id={`e-${s.id}`} className="rounded-2xl border border-navy-100 bg-white p-5 shadow-card">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-navy-900">{s.supplement_name}</span>
               <Badge variant={SV[s.status]}>{STATUS_LABEL[s.status]}</Badge>
@@ -47,7 +48,9 @@ export function MyStories() {
             <p className="mt-2 line-clamp-4 whitespace-pre-line text-sm text-navy-800">{s.description}</p>
             {s.moderation_note && <p className="mt-2 rounded-lg bg-navy-50 p-2 text-sm"><span className="font-semibold">Moderator note:</span> {s.moderation_note}</p>}
             {s.screening_flags.length > 0 && <div className="mt-2 text-sm"><span className="font-semibold">Held for these reasons:</span><ul className="list-disc pl-5">{s.screening_flags.map((f, i) => <li key={i}>{f}</li>)}</ul></div>}
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3"><HistoryToggle id={s.id} /></div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {s.status !== "removed" && s.status !== "rejected" && <FollowUpDialog id={s.id} />}
               {s.status !== "removed" && <Button size="sm" variant="outline" onClick={() => setEditing(s)}>Edit</Button>}
               <Button size="sm" variant="outline" onClick={() => { setDeleting(s); setErr(null); }}>Delete</Button>
             </div>

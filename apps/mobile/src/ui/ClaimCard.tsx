@@ -6,6 +6,7 @@ import {
 import { Badge, Bullets, Card, Icon, Notice, Section, Text } from "./index";
 import { CLASSIFICATION_STYLE, HARM_STYLE, colors, spacing } from "../theme";
 import { fmtTimestamp } from "../lib/format";
+import { FollowButton } from "./Watch";
 
 export function HarmIndicator({ level, rationale }: { level: ClaimAssessment["harm_level"]; rationale: string }) {
   const s = HARM_STYLE[level];
@@ -46,7 +47,7 @@ export function CitationLink({ c }: { c: EvidenceCitation }) {
   );
 }
 
-export function ClaimCard({ claim, citations }: { claim: ClaimAssessment; citations: EvidenceCitation[] }) {
+export function ClaimCard({ claim, citations, analysisId }: { claim: ClaimAssessment; citations: EvidenceCitation[]; analysisId?: string }) {
   const style = CLASSIFICATION_STYLE[claim.classification];
   const refs = claim.citation_ids.map((id) => citations.find((c) => c.id === id)).filter((c): c is EvidenceCitation => !!c);
   const ts = fmtTimestamp(claim.timestamp_seconds);
@@ -79,6 +80,7 @@ export function ClaimCard({ claim, citations }: { claim: ClaimAssessment; citati
       {claim.assumptions.length > 0 && <Section title="Assumptions (not backed by a retrieved source)"><Bullets items={claim.assumptions} /></Section>}
       {claim.missing_context.length > 0 && <Section title="Missing context"><Bullets items={claim.missing_context} /></Section>}
       {claim.questions_for_clinician.length > 0 && <Section title="Questions for your clinician"><Bullets items={claim.questions_for_clinician} /></Section>}
+      {analysisId ? <FollowButton request={{ target_type: "analyzed_claim", analysis_id: analysisId, claim_id: claim.id }} label="Follow this claim" unfollowLabel="Following this claim (tap to unfollow)" /> : null}
       <Section title="Sources">
         {refs.length ? refs.map((c) => <CitationLink key={c.id} c={c} />) : <Text variant="small" muted>No retrieved sources are linked to this claim.</Text>}
       </Section>

@@ -61,6 +61,19 @@ class Settings:
     public_posts_per_hour_ip: int = 10
     max_claims_per_analysis: int = 10
     new_account_hold_hours: float = 24.0
+    cron_secret: str = ""
+    site_url: str = "http://localhost:3000"
+    scheduler_enabled: bool = False
+    resend_api_key: str = ""
+    email_from: str = ""
+    expo_access_token: str = ""
+    alert_active_days: int = 180
+    ingest_max_attempts: int = 3
+    ingest_backoff_base_s: float = 2.0
+    ingest_timeout_s: float = 900.0
+    max_supplements_per_run: int = 12
+    delivery_max_attempts: int = 5
+    watch_actions_per_hour_user: int = 120
     experiences_per_hour_user: int = 5
     experiences_per_hour_ip: int = 20
     community_actions_per_hour_user: int = 20
@@ -103,6 +116,13 @@ class Settings:
             store=_s("TRUVEXA_STORE", "auto").lower(),
             sqlite_path=_s("TRUVEXA_SQLITE_PATH", str(API_ROOT / ".data" / "truvexa.db")),
             analyses_per_hour_user=_int("RATE_ANALYSES_PER_HOUR_USER", 10),
+            cron_secret=_s("CRON_SECRET"),
+            site_url=_s("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").rstrip("/"),
+            scheduler_enabled=_s("SCHEDULER_ENABLED").lower() == "true",
+            resend_api_key=_s("RESEND_API_KEY"),
+            email_from=_s("EMAIL_FROM"),
+            expo_access_token=_s("EXPO_ACCESS_TOKEN"),
+            alert_active_days=_int("ALERT_ACTIVE_DAYS", 180),
             new_account_hold_hours=float(_s("NEW_ACCOUNT_HOLD_HOURS", "24") or 24),
             analyses_per_hour_ip=_int("RATE_ANALYSES_PER_HOUR_IP", 30),
         )

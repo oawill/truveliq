@@ -17,3 +17,6 @@ Import `apps/web`; env: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT
 
 ## Checklist
 HTTPS only; CORS restricted; keys in host secret stores; Supabase backups on; review `/api/v1/admin/monitoring` after deploy.
+
+## Evidence Watch (Phase 3)
+Apply `supabase/migrations/20261106000000_evidence_watch.sql`. Set `CRON_SECRET` (long random value) and schedule the jobs (Render cron / GitHub Actions / Supabase pg_cron) as described in `docs/evidence-watch.md`. For email set `RESEND_API_KEY` and `EMAIL_FROM` (verified sender domain); for push, the mobile app registers Expo push tokens through `POST /notifications/push-tokens` (optionally set `EXPO_ACCESS_TOKEN`). Keep a single API instance until the job runner, rate limiter and scheduler move to shared infrastructure. Do not set `SCHEDULER_ENABLED=true` on more than one instance.

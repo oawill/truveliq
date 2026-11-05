@@ -17,4 +17,13 @@ export function fmtTimestamp(sec: number | null | undefined): string | null {
   const mm = String(m).padStart(h ? 2 : 1, "0"), rr = String(r).padStart(2, "0");
   return h ? `${h}:${mm}:${rr}` : `${mm}:${rr}`;
 }
-export const errMsg = (e: unknown): string => (e instanceof Error ? e.message : "Something went wrong. Please try again.");
+export const errMsg = (e: unknown): string => {
+  if (e instanceof Error) {
+    // fetch() rejects with TypeError when the API cannot be reached at all.
+    if (e instanceof TypeError || /network request failed|failed to fetch|load failed/i.test(e.message)) {
+      return "We can't reach TRUVEXA right now. Check your connection and try again.";
+    }
+    return e.message;
+  }
+  return "Something went wrong. Please try again.";
+};

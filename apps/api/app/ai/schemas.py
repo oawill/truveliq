@@ -113,3 +113,15 @@ class SupplementEvidenceOut(BaseModel):
 class BenefitExtractOut(BaseModel):
     benefit: str = Field(description="the health benefit or purpose the user describes, as a short neutral phrase (max 12 words)")
     ingredients: List[str] = Field(default_factory=list)
+
+
+# ---- Phase 3: appraisal of new records against a published assessment ----
+class OutcomeAppraisal(BaseModel):
+    outcome: str = Field(description="must be one of the outcomes in <current_assessment>")
+    proposed_strength: Strength
+    rationale: str = Field(description="neutral wording; never say a single study proves or disproves a supplement")
+    citation_ids: List[str] = Field(default_factory=list, description="ids from <evidence> only; at least one NEW record id for any change")
+
+
+class AppraisalOut(BaseModel):
+    outcomes: List[OutcomeAppraisal] = Field(default_factory=list)

@@ -9,6 +9,7 @@ import { DISCLOSURE_LABEL, DURATION_LABEL, OUTCOME_LABEL, REPORT_REASON_LABEL } 
 import { fmtDate } from "@/lib/format";
 import { StrengthBadge } from "./community-bits";
 import { Notice } from "./states";
+import { HistoryToggle } from "./follow-up";
 
 export function ExperienceCard({ e, showSupplement = true }: { e: Experience; showSupplement?: boolean }) {
   return (
@@ -42,6 +43,7 @@ export function ExperienceCard({ e, showSupplement = true }: { e: Experience; sh
       )}
       <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-navy-100 pt-3">
         <ReportStory id={e.id} />
+        <HistoryToggle id={e.id} publicView label="Check for follow-ups" />
         <Link href={`/community/safety?supplement=${encodeURIComponent(e.supplement_slug)}&experience=${encodeURIComponent(e.id)}`} className="text-xs font-semibold text-navy-700 underline">Report a safety concern</Link>
       </div>
     </article>

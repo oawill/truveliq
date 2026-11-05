@@ -26,6 +26,11 @@ ALLOWED_HOSTS: Set[str] = {
     "api.openai.com",
     # credential registers with an official public API
     "npiregistry.cms.hhs.gov",
+    # Phase 3 monitoring / delivery
+    "www.fda.gov",
+    "www.who.int",
+    "api.resend.com",
+    "exp.host",
 }
 
 _transport: Optional[httpx.AsyncBaseTransport] = None

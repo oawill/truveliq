@@ -30,6 +30,16 @@ Tabs: Home, Community, History, Tools, Profile (Saved is a hidden tab, reachable
 - The `website` honeypot is always sent empty; there is no UI for it.
 - The general feed has no server-side outcome filter, so the outcome filter is applied client-side to loaded items there (server-side when a supplement is selected).
 
+## Evidence Watch (Phase 3)
+Tabs: Home, Watch, Community, Tools, Profile. History and Saved are hidden tabs reached from Home. A bell with an unread badge sits in the tab headers and opens `/notifications` (inbox, per-category settings, push control).
+Routes: `/watch` (dashboard: official safety alerts first, research, assessment changes, source status), `/following` (list, unfollow, add by supplement search / free-text benefit / claim from history), `/updates`, `/alerts` and `/alerts/[id]`, `/notifications`. Follow controls are on Supplement Details (ingredient, product, benefit rows) and on report claim cards; Supplement Details also shows published assessment history. My Submissions supports follow-ups and a revision timeline. `possible_name_match` alerts are labelled as unverified possible matches.
+
+### Push notifications (implemented, NOT tested on a real device)
+- Uses `expo-notifications`. Nothing is requested until the user taps "Enable push notifications"; that action requests OS permission, gets the Expo push token with `EXPO_PUBLIC_EAS_PROJECT_ID`, and calls `registerPushToken`. Denied permission, missing project id, simulators and web are reported honestly in the UI.
+- Taps are routed by `deep_link {kind, ref}` in the payload (also from a killed app via `useLastNotificationResponse`).
+- Sign-out calls `removePushToken` (best effort) before clearing the session.
+- Credentials you must set up before push can work: run `eas init` and set `EXPO_PUBLIC_EAS_PROJECT_ID`; **Android**: a Firebase (FCM v1) service account key uploaded via `eas credentials` plus `google-services.json`; **iOS**: an APNs key, configured through EAS (`eas credentials`) on a paid Apple Developer account. Push needs a development/preview/production build, not Expo Go, and a physical device. Do not assume delivery works until tested on hardware.
+
 ## Notes / known gaps
 - Web preview works for layout checks only; PDF uses expo-print (native share sheet on devices).
 - Shared-report links are built as `${EXPO_PUBLIC_SITE_URL}/shared/<token>` and legal links as `/privacy`, `/terms`, `/medical-disclaimer`; confirm these match the website routes.

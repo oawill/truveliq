@@ -3,6 +3,7 @@ import { createClient, type TruvexaClient } from "@truvexa/shared";
 import { API_URL, DEV_AUTH_ENABLED } from "./config";
 import { supabase } from "./supabase";
 import { secureStorage } from "./storage";
+import { disablePush } from "./push";
 
 const DEV_KEY = "truvexa.dev_email";
 // Module-level so the stable API client can read the current dev identity without render-time ref access.
@@ -89,11 +90,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setEmail(clean);
   }, []);
   const signOut = useCallback(async () => {
+    // Unregister this device from push while we still have a valid session.
+    await disablePush(api);
     if (supabase) await supabase.auth.signOut();
     devEmail = null;
     await secureStorage.removeItem(DEV_KEY);
     setEmail(null);
-  }, []);
+  }, [api]);
 
   const value: AuthState = {
     loading, email, signedIn: !!email,

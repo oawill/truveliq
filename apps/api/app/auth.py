@@ -89,3 +89,12 @@ def require_roles(*roles: str):
 
 require_admin = require_roles("admin")
 require_reviewer = require_roles("admin", "reviewer")
+
+
+def optional_user(request: Request) -> Optional[CurrentUser]:
+    """None when no Authorization header; an invalid token is still a 401."""
+    tok = _bearer(request)
+    if not tok:
+        return None
+    c = request.app.state.c
+    return authenticate(c.settings, c.store, tok)

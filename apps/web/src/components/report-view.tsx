@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/env";
 import { ClassificationBadge, CredentialBadge, HarmBadge } from "./claim-badges";
 import { CitationItem } from "./citation-list";
 import { Notice } from "./states";
+import { FollowButton } from "./follow-button";
 
 function List({ title, items, icon }: { title: string; items: string[]; icon?: React.ReactNode }) {
   if (!items.length) return null;
@@ -23,7 +24,7 @@ function List({ title, items, icon }: { title: string; items: string[]; icon?: R
   );
 }
 
-export function ClaimCard({ claim, citationNumber, videoUrl }: { claim: ClaimAssessment; citationNumber: Map<string, number>; videoUrl: string }) {
+export function ClaimCard({ claim, citationNumber, videoUrl, analysisId }: { claim: ClaimAssessment; citationNumber: Map<string, number>; videoUrl: string; analysisId?: string }) {
   const ts = fmtTimestamp(claim.timestamp_seconds);
   const cites = claim.citation_ids.map((id) => ({ id, n: citationNumber.get(id) })).filter((c) => c.n);
   return (
@@ -74,6 +75,7 @@ export function ClaimCard({ claim, citationNumber, videoUrl }: { claim: ClaimAss
             ))}
           </p>
         )}
+        {analysisId && <div className="no-print"><FollowButton req={{ target_type: "analyzed_claim", analysis_id: analysisId, claim_id: claim.id }} label="this claim" size="default" next={`/report/${analysisId}`} /></div>}
         {claim.citation_ids.length === 0 && <p className="text-sm italic text-navy-700">No supporting citations were retrieved for this claim.</p>}
         {claim.reviewer_note && <Notice tone="ok"><span className="font-semibold">Reviewer note:</span> {claim.reviewer_note}</Notice>}
       </div>
@@ -187,7 +189,7 @@ export function ReportView({ report: initial, readOnly = false }: { report: Repo
         <p className="mt-1 text-sm text-navy-700">Each claim has an evidence classification and a separate potential-harm level. TRUVEXA does not produce a single “truth score”.</p>
         <div className="mt-4 space-y-4">
           {report.claims.length === 0 && <Notice>No distinct health claims were identified in this content.</Notice>}
-          {report.claims.map((c) => <ClaimCard key={c.id} claim={c} citationNumber={citationNumber} videoUrl={report.url} />)}
+          {report.claims.map((c) => <ClaimCard key={c.id} claim={c} citationNumber={citationNumber} videoUrl={report.url} analysisId={readOnly ? undefined : report.id} />)}
         </div>
       </section>
 

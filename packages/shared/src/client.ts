@@ -1,5 +1,6 @@
 import type * as T from "./types";
 import type * as C from "./community";
+import type * as W from "./watch";
 
 export interface ClientOptions {
   baseUrl: string;
@@ -62,6 +63,28 @@ export function createClient(opts: ClientOptions) {
     reportExperience: (id: string, b: Omit<C.CommunityReportInput, "experience_id">) => req<void>("POST", `/api/v1/community/experiences/${id}/report`, b),
     reportAdverseEvent: (b: C.AdverseEventInput) => req<C.AdverseEventResponse>("POST", "/api/v1/community/adverse-events", b),
     safetyGuidance: (country: string) => req<C.SafetyGuidance>("GET", `/api/v1/community/safety-guidance?country=${encodeURIComponent(country)}`),
+    // ---- Phase 3: Evidence Watch ----
+    watchDashboard: () => req<W.WatchDashboard>("GET", "/api/v1/watch/dashboard"),
+    listSubscriptions: () => req<W.WatchSubscription[]>("GET", "/api/v1/watch/subscriptions"),
+    follow: (b: W.FollowRequest) => req<W.WatchSubscription>("POST", "/api/v1/watch/subscriptions", b),
+    unfollow: (id: string) => req<void>("DELETE", `/api/v1/watch/subscriptions/${id}`),
+    listResearchUpdates: (p: { q?: string; source?: W.MonitoredSource; change_type?: W.ChangeType; supplement?: string; followed_only?: boolean; sort?: "newest" | "oldest"; cursor?: string } = {}) =>
+      req<T.Paginated<W.ResearchUpdate>>("GET", `/api/v1/watch/updates?${new URLSearchParams(Object.entries(p).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => [k, String(v)]))}`),
+    listSafetyAlerts: (p: { q?: string; authority?: string; jurisdiction?: string; supplement?: string; followed_only?: boolean; status?: string; sort?: "newest" | "oldest"; cursor?: string } = {}) =>
+      req<T.Paginated<W.SafetyAlert>>("GET", `/api/v1/watch/alerts?${new URLSearchParams(Object.entries(p).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => [k, String(v)]))}`),
+    getResearchUpdate: (id: string) => req<W.ResearchUpdate>("GET", `/api/v1/watch/updates/${id}`),
+    getSafetyAlert: (id: string) => req<W.SafetyAlert>("GET", `/api/v1/watch/alerts/${id}`),
+    watchSources: () => req<W.SourceMonitorStatus[]>("GET", "/api/v1/watch/sources"),
+    assessmentHistory: (slug: string) => req<W.AssessmentVersion[]>("GET", `/api/v1/supplements/${encodeURIComponent(slug)}/assessment-history`),
+    listNotifications: (unreadOnly?: boolean, cursor?: string) => req<T.Paginated<W.Notification>>("GET", `/api/v1/notifications?${new URLSearchParams({ ...(unreadOnly ? { unread: "true" } : {}), ...(cursor ? { cursor } : {}) })}`),
+    markNotificationRead: (id: string) => req<void>("POST", `/api/v1/notifications/${id}/read`),
+    markAllNotificationsRead: () => req<void>("POST", "/api/v1/notifications/read-all"),
+    getWatchPreferences: () => req<W.WatchNotificationPreferences>("GET", "/api/v1/notifications/preferences"),
+    updateWatchPreferences: (b: W.WatchNotificationPreferences) => req<W.WatchNotificationPreferences>("PUT", "/api/v1/notifications/preferences", b),
+    registerPushToken: (b: W.PushTokenRequest) => req<void>("POST", "/api/v1/notifications/push-tokens", b),
+    removePushToken: (token: string) => req<void>("DELETE", `/api/v1/notifications/push-tokens/${encodeURIComponent(token)}`),
+    addExperienceFollowUp: (id: string, b: W.ExperienceFollowUpInput) => req<W.ExperienceRevision>("POST", `/api/v1/community/experiences/${id}/follow-ups`, b),
+    experienceRevisions: (id: string) => req<W.ExperienceRevision[]>("GET", `/api/v1/community/experiences/${id}/revisions`),
     me: () => req<T.UserProfile>("GET", "/api/v1/me"),
     updatePreferences: (b: Partial<T.NotificationPreferences>) => req<T.UserProfile>("PATCH", "/api/v1/me/preferences", b),
     exportMyData: () => req<unknown>("GET", "/api/v1/me/export"),

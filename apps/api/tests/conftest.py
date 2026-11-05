@@ -16,9 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import net  # noqa: E402
 from app.adapters.base import Metadata, PlatformAdapter, TranscriptOutcome  # noqa: E402
 from app.ai.base import AIProvider  # noqa: E402
-from app.ai.schemas import BenefitExtractOut, ClaimEvalOut, CitationEval, ExtractedClaim, ExtractionOut, OutcomeEvalOut, SupplementEvidenceOut  # noqa: E402
+from app.ai.schemas import AppraisalOut, BenefitExtractOut, ClaimEvalOut, CitationEval, ExtractedClaim, ExtractionOut, OutcomeEvalOut, SupplementEvidenceOut  # noqa: E402
 from app.config import Settings  # noqa: E402
 from app.container import build_container  # noqa: E402
+from app.watch.channels import EmailProvider, ProviderResult, PushProvider  # noqa: E402
+from app.watch.connectors.base import FetchResult, SourceConnector  # noqa: E402
 from app.evidence.base import EvidenceClient, QueryPlan, RetrievedRecord  # noqa: E402
 from app.evidence.hub import EvidenceHub  # noqa: E402
 from app.evidence.linkonly import default_link_only  # noqa: E402
@@ -70,7 +72,13 @@ class FakeAI(AIProvider):
             m = re.search(r"<evidence>\n?(.*?)\n?</evidence>", user, re.S)
             ids = [e["id"] for e in json.loads(m.group(1))["evidence"]]
             return self.supp_eval(ids)
+        if schema is AppraisalOut:
+            m = re.search(r"<evidence>\n?(.*?)\n?</evidence>", user, re.S)
+            return self.appraisal_eval(json.loads(m.group(1)))
         raise AssertionError(f"unexpected schema {schema}")
+
+    def appraisal_eval(self, payload):
+        return AppraisalOut(outcomes=[])
 
     def supp_eval(self, ids):
         return SupplementEvidenceOut(
@@ -114,12 +122,52 @@ class FakeAdapter(PlatformAdapter):
         return TranscriptOutcome(None, "No permitted transcript source.")
 
 
+class FakeConnector(SourceConnector):
+    """Scriptable connector: fails `fail_times` times, then returns `items`."""
+    pending_reason = None
+
+    def __init__(self, source="pubmed", items=None, fail_times=0, key_suffix="", cursor="c1"):
+        self.source, self.key_suffix, self.items, self.fail_times, self.calls, self.cursor = source, key_suffix, items or [], fail_times, 0, cursor
+        self.name, self.method = f"Fake {source}", "fake"
+        self.cursors_seen = []
+
+    async def fetch(self, queries, cursor, limit=50):
+        self.calls += 1
+        self.cursors_seen.append(cursor)
+        if self.calls <= self.fail_times:
+            raise httpx.ConnectError("boom")
+        return FetchResult(items=list(self.items), new_cursor=self.cursor, queries=["fake query"])
+
+
+class FakeEmail(EmailProvider):
+    def __init__(self, configured=True, result=None):
+        self._c, self.sent, self.result = configured, [], result
+
+    @property
+    def configured(self):
+        return self._c
+
+    async def send(self, to, subject, text, html=None):
+        self.sent.append((to, subject, text))
+        return self.result or ProviderResult(True, provider_id="em_123")
+
+
+class FakePush(PushProvider):
+    def __init__(self, result=None):
+        self.sent, self.result = [], result
+
+    async def send(self, tokens, title, body, data):
+        self.sent.append((tokens, title))
+        return [self.result or ProviderResult(True, provider_id="tk_1") for _ in tokens]
+
+
 def make_settings(env: str = "development") -> Settings:
     prod = env == "production"
     return Settings(env=env, supabase_jwt_secret="test-secret", store="auto" if prod else "memory",
                     supabase_url="https://x.supabase.co" if prod else "", supabase_service_role_key="k" if prod else "", cors_origins=["http://localhost:3000"],
                     analyses_per_hour_user=50, analyses_per_hour_ip=500, new_account_hold_hours=0,
-                    experiences_per_hour_user=50, experiences_per_hour_ip=500)
+                    experiences_per_hour_user=50, experiences_per_hour_ip=500, ingest_backoff_base_s=0.0, ingest_max_attempts=3,
+                    watch_actions_per_hour_user=1000)
 
 
 class Env:
@@ -144,11 +192,12 @@ def make_env():
     started: List[TestClient] = []
 
     def _make(ai: Optional[AIProvider] = None, evidence: Optional[EvidenceClient] = None, adapter: Optional[PlatformAdapter] = None,
-              settings: Optional[Settings] = None) -> Env:
+              settings: Optional[Settings] = None, connectors=None, email=None, push=None) -> Env:
         s = settings or make_settings()
         store = LocalStore(":memory:")
         hub = EvidenceHub([evidence or FakeEvidence()], link_only=default_link_only(), store=store)
-        c = build_container(s, store=store, ai=ai if ai is not None else FakeAI(), hub=hub, adapters={"youtube": adapter or FakeAdapter(TRANSCRIPT)})
+        c = build_container(s, store=store, ai=ai if ai is not None else FakeAI(), hub=hub, adapters={"youtube": adapter or FakeAdapter(TRANSCRIPT)},
+                             connectors=connectors if connectors is not None else [], email=email or FakeEmail(configured=False), push=push or FakePush())
         import tempfile
         from pathlib import Path as _P
         from app.services.blobs import LocalBlobStore

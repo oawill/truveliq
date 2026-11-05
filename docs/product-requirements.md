@@ -55,3 +55,29 @@ Community numbers always carry the self-selected caveat; percentages only when `
 - Supplement filter options come from the first directory page only.
 - Admin report PATCH statuses (`in_review`/`resolved`/`dismissed`) and generic tables for reports, adverse events and history are best-guess pending typed admin shapes.
 - Edit form cannot prefill `ingredients` (not returned by the API) and requires consents again.
+
+---
+
+# Phase 3 — Evidence Watch (web)
+
+Contract: Phase 3 section of `docs/api-contracts.md` and `packages/shared/src/watch.ts`.
+
+## Routes (all authenticated; middleware updated)
+- `/evidence-watch` — dashboard: followed count, last checked, unread notifications, official safety alerts listed first and visually prominent, followed items, latest research (with the "a new study does not by itself change our assessment" note), assessment changes, source-status panel (connected / pending / error with reason, never assumed), notification preference summary.
+- `/evidence-watch/following` — followed items with unfollow, search, type filter, sort, load-more; add-follow control (directory search for ingredient or product, free-text benefit claim, or a claim from a completed analysis). No medical history is collected.
+- `/evidence-watch/updates` — research updates: search, source / change-type / supplement / followed-only filters, newest or oldest, cursor load-more. Each item shows source, date, DOI or source id, study type, human vs animal, change-type badge (icon and text), note, original link, retrieved time and provenance.
+- `/evidence-watch/alerts` and `/evidence-watch/alerts/[id]` — official alerts with status clearly shown. `possible_name_match` always reads "Unverified possible match — verify the product details yourself"; active alerts sort above others.
+- `/notifications` and a bell with unread count in the header and app nav: mark read, mark all read, open the deep link (report, supplement, alert, update, experience).
+- `/settings/notifications` — per-category in-app toggle, email frequency, push toggle (noted as for the mobile app), timezone; defaults described; linked from `/settings`.
+- `/admin/watch` (reviewer: assessment review queue only; admin: all) — assessment review queue (current published version beside the proposed one, required note), ingestion runs and source health with a run-ingest trigger per source, alert status controls, delivery logs. Linked from `/admin`.
+
+## Follow and history
+Follow/Unfollow on supplement profiles (ingredient), on each evidence-by-outcome row (benefit claim), and on report claim cards (analyzed claim); signed-out users get a sign-in prompt. Supplement profiles show "Evidence assessment history" with an honest empty state. `/community/my-stories` has "Add a follow-up" and a revision timeline (revision 0 preserved) with the "personal report, not proof of causation" notice; public cards have a "Check for follow-ups" control.
+
+## Known gaps
+- No "has follow-ups" flag exists on public `Experience`, so the public card control loads the history on demand rather than appearing only when follow-ups exist.
+- Alerts have no authority/jurisdiction query parameter; that filter applies to loaded items only. Alerts ordering puts active first within the loaded page.
+- Research-update deep links open the updates list at an anchor, which only resolves if the item is on a loaded page (there is no update-by-id endpoint).
+- Product follows are not offered separately (products have no slug); only ingredient-level follows from profiles, plus product follows chosen in the directory search.
+- Admin payload shapes for ingestion runs, deliveries and the alert-status body are best-guess; tables render generically. The assessment-review list is assumed to return `AssessmentVersion` rows.
+- Nothing was exercised against a live API (endpoints not available); only friendly error states and route availability were checked.

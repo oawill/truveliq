@@ -13,7 +13,8 @@ REQUIRED = ["users", "profiles", "submissions", "media_sources", "transcripts", 
 def block(table):
     m = re.search(rf"create table public\.{table} \((.*?)\n\);", SQL, re.S)
     assert m, f"table {table} missing from migration"
-    return m.group(1)
+    alters = "\n".join(re.findall(rf"alter table public\.{table} add column (?:if not exists )?(\w+ \w+)", SQL))
+    return m.group(1) + "\n" + alters
 
 
 def test_every_table_and_column_exists():

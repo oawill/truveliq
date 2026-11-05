@@ -86,7 +86,7 @@ export default function ReportScreen() {
 
       <Section title={`Claims (${report.claims.length})`}>
         {report.claims.length === 0 && <Notice>No checkable health claims were identified.</Notice>}
-        {report.claims.map((c) => <View key={c.id}><ClaimCard claim={c} citations={report.citations} /></View>)}
+        {report.claims.map((c) => <View key={c.id}><ClaimCard claim={c} citations={report.citations} analysisId={report.id} /></View>)}
       </Section>
 
       {report.credential_checks.length > 0 && (

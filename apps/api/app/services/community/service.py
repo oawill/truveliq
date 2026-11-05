@@ -83,6 +83,10 @@ class CommunityService:
 
     def public_view(self, rows: List[Row]) -> List[Experience]:
         disc, auth = self._disclosures([r["id"] for r in rows]), self._authors(rows)
+        fu = set()
+        if rows:
+            fu = {x["experience_id"] for x in self.store.find("community_experience_revisions", {"experience_id": In([r["id"] for r in rows]), "status": "published"})
+                  if x["revision_no"] > 0 and not x.get("deleted_at")}
         out = []
         for r in rows:
             d = disc.get(r["id"]) or {}
@@ -91,7 +95,8 @@ class CommunityService:
                 reason_for_use=r["reason_for_use"], duration=r["duration"], dosage=r.get("dosage"), frequency=r.get("frequency"),
                 outcome=r["outcome"], description=r["description"], side_effects=r.get("side_effects"), other_changes=r.get("other_changes"),
                 disclosure=ExperienceDisclosure(type=d.get("type") or "none", details=d.get("details")),
-                author_display=auth.get(r["author_id"], "Anonymous"), created_at=r["created_at"], evidence_note=self._note(r)))
+                author_display=auth.get(r["author_id"], "Anonymous"), created_at=r["created_at"], evidence_note=self._note(r),
+                has_follow_ups=r["id"] in fu))
         return out
 
     def my_view(self, rows: List[Row]) -> List[MyExperience]:
@@ -161,6 +166,8 @@ class CommunityService:
             row["evidence_note"] = await self._publish_note(row, sup)
         self.store.insert("supplement_experiences", row)
         self._write_children(eid, row, body.disclosure)
+        from .followups import ensure_revision0
+        ensure_revision0(self.store, row)  # revision 0: preserved snapshot of the original
         usage(self.store, user.id, "experience_created", {"status": status})
         return self.my_view([row])[0]
 
@@ -217,6 +224,8 @@ class CommunityService:
         if r.get("label_image_path"):
             self.c.blobs.delete(r["label_image_path"])
         scrub = "[deleted by author]"
+        from .followups import scrub_revisions
+        scrub_revisions(self.store, eid)
         self.store.update("supplement_experiences", eid, {
             "status": "removed", "deleted_at": now_iso(), "updated_at": now_iso(), "description": scrub, "reason_for_use": scrub, "product_name": None,
             "ingredients_text": None, "dosage": None, "frequency": None, "side_effects": None, "other_changes": None, "text_hash": None,

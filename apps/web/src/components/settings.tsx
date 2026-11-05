@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Download, Trash2 } from "lucide-react";
 import type { NotificationPreferences, UserProfile } from "@truvexa/shared";
@@ -18,6 +19,7 @@ export function Settings() {
     <div className="space-y-6">
       <Profile me={data} />
       <Prefs me={data} onChange={setData} />
+      <Card><CardHeader><CardTitle>Evidence Watch notifications</CardTitle><CardDescription>Choose which alerts and research updates you get, and how often.</CardDescription></CardHeader><CardContent><Button asChild variant="outline"><Link href="/settings/notifications">Manage notification settings</Link></Button></CardContent></Card>
       <Password />
       <ExportData />
       <DeleteAccount />

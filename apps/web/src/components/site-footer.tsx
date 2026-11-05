@@ -10,7 +10,7 @@ export function SiteFooter() {
             <Logo />
             <p className="mt-3 max-w-xs text-sm text-navy-700">Question the Claim. Trust the Evidence.</p>
           </div>
-          <FooterCol title="Product" links={[["/check", "Check a claim"], ["/verify-doctor", "Doctor credential checker"], ["/supplements/check", "Supplement checker"], ["/supplements", "Supplement directory"], ["/community", "Community experiences"], ["/pricing", "Pricing"]]} />
+          <FooterCol title="Product" links={[["/check", "Check a claim"], ["/verify-doctor", "Doctor credential checker"], ["/supplements/check", "Supplement checker"], ["/supplements", "Supplement directory"], ["/community", "Community experiences"], ["/evidence-watch", "Evidence Watch"], ["/pricing", "Pricing"]]} />
           <FooterCol title="Learn" links={[["/evidence", "Evidence & methodology"], ["/community/guidelines", "Community guidelines"], ["/community/safety", "Report a safety concern"], ["/#how-it-works", "How it works"], ["/about", "About"], ["/corrections", "Corrections & removal"]]} />
           <FooterCol title="Legal" links={[["/privacy", "Privacy"], ["/terms", "Terms"], ["/medical-disclaimer", "Medical Disclaimer"]]} />
         </div>

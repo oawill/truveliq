@@ -57,7 +57,7 @@ export function AdminConsole() {
   return (
     <div>
       <p className="mb-4 text-sm text-navy-700">Signed in as {me.data.email} <Badge variant="neutral">{role}</Badge>. All admin writes are recorded in the audit log.</p>
-      <p className="mb-4"><Link href="/admin/community" className="text-sm font-semibold text-teal-800 underline">Community moderation dashboard →</Link></p>
+      <p className="mb-4 flex gap-4 text-sm font-semibold"><Link href="/admin/community" className="text-teal-800 underline">Community moderation dashboard →</Link><Link href="/admin/watch" className="text-teal-800 underline">Evidence Watch administration →</Link></p>
       <Tabs defaultValue={tabs[0]!.id}>
         <TabsList aria-label="Admin sections" className="max-w-full">
           {tabs.map((t) => <TabsTrigger key={t.id} value={t.id}>{t.label}</TabsTrigger>)}

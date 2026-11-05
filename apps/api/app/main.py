@@ -12,7 +12,7 @@ from . import __version__
 from .config import Settings
 from .container import Container, build_container
 from .errors import error_body, install_error_handlers
-from .routers import admin, analyses, checks, community, community_admin, evidence, me, public
+from .routers import admin, analyses, checks, community, community_admin, cron, evidence, me, public, watch, watch_admin
 from .services.community.seeding import seed_directory
 
 log = logging.getLogger("truvexa")
@@ -31,7 +31,14 @@ def create_app(settings: Optional[Settings] = None, container: Optional[Containe
     async def lifespan(app: FastAPI):
         await c.runner.start()
         _recover(c)
+        sched = None
+        if settings.scheduler_enabled:
+            from .watch.scheduler import Scheduler
+            sched = Scheduler(c)
+            sched.start()
         yield
+        if sched:
+            sched.stop()
         await c.runner.stop()
 
     app = FastAPI(title="TRUVEXA API", version=__version__, lifespan=lifespan,
@@ -51,9 +58,10 @@ def create_app(settings: Optional[Settings] = None, container: Optional[Containe
         resp.headers.setdefault("Cache-Control", "no-store")
         return resp
 
-    for r in (public.router, analyses.router, checks.router, me.router, evidence.router, admin.router, community.router, community_admin.router):
+    for r in (public.router, analyses.router, checks.router, me.router, evidence.router, admin.router, community.router, community_admin.router, watch.router, watch_admin.router, cron.router):
         app.include_router(r, prefix="/api/v1")
         app.include_router(r, prefix="/v1", include_in_schema=False)  # legacy alias
+    app.include_router(cron.router)  # bare /internal/cron/{job}
     return app
 
 

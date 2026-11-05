@@ -139,6 +139,7 @@ class Experience(_M):
     created_at: str
     evidence_note: Optional[EvidenceNote] = None
     testimonial_notice: str = TESTIMONIAL_NOTICE
+    has_follow_ups: bool = False  # true when published follow-up revisions exist
 
 
 class MyExperience(Experience):

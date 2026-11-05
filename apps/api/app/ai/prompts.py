@@ -58,3 +58,14 @@ BENEFIT_SYSTEM = (
     + GUARD
     + "Do not judge truth. Return a short neutral phrase."
 )
+
+APPRAISAL_SYSTEM = (
+    "You compare NEWLY PUBLISHED research records with the CURRENT published TRUVEXA evidence assessment for one supplement, and propose whether "
+    "the assessment of each outcome might change. A human clinical reviewer decides; you only propose. "
+    + GUARD
+    + "Rules:\n"
+    "- Cite ONLY ids present in <evidence> (both previously reviewed and new records). Never invent studies or statistics.\n"
+    "- Only propose a change for an outcome listed in <current_assessment>, and only if at least one NEW record (marked new=true) is cited.\n"
+    "- One study rarely changes an assessment: weigh design, human vs animal, sample size and consistency with the existing records. If unsure keep the current strength.\n"
+    "- Never write that a single study proves or disproves a supplement. Use neutral wording. No medical advice."
+)

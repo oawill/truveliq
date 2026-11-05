@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import type { DurationBucket, SupplementProfile } from "@truvexa/shared";
+import type { AssessmentVersion, DurationBucket, SupplementProfile } from "@truvexa/shared";
+import { FollowButton } from "../../../src/ui/Watch";
 import { Badge, Bullets, Button, Card, Loading, Notice, Screen, Section, Text } from "../../../src/ui";
 import { CitationLink } from "../../../src/ui/ClaimCard";
 import { useAuth } from "../../../src/lib/auth";
@@ -19,8 +20,11 @@ export default function SupplementDetail() {
   const router = useRouter();
   const [p, setP] = useState<SupplementProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [history, setHistory] = useState<AssessmentVersion[] | null>(null);
+  const [histError, setHistError] = useState<string | null>(null);
   const load = useCallback(async () => { setError(null); try { setP(await api.getSupplement(slug)); } catch (e) { setError(errMsg(e)); } }, [api, slug]);
   useEffect(() => { void load(); }, [load]);
+  useEffect(() => { api.assessmentHistory(slug).then(setHistory).catch((e) => setHistError(errMsg(e))); }, [api, slug]);
 
   if (!p) return <Screen>{error ? <><Notice tone="error">{error}</Notice><Button title="Retry" onPress={load} /></> : <Loading />}</Screen>;
   const c = p.community;
@@ -35,6 +39,11 @@ export default function SupplementDetail() {
       )}
       {noReview ? <Notice tone="warn">Evidence review not yet run for this supplement. There is no research summary to show yet, and nothing below should be read as evidence it works or is safe.</Notice>
         : <Text variant="caption" muted>Last evidence review: {fmtDate(p.last_evidence_review)}</Text>}
+
+      <Section title="Evidence Watch">
+        <FollowButton request={{ target_type: "ingredient", supplement_slug: p.slug }} label="Follow as ingredient" unfollowLabel="Following as ingredient (tap to unfollow)" />
+        <FollowButton request={{ target_type: "product", supplement_slug: p.slug }} label="Follow as product" unfollowLabel="Following as product (tap to unfollow)" />
+      </Section>
 
       {p.ingredients.length > 0 && <Section title="Ingredients"><Bullets items={p.ingredients} /></Section>}
       {p.common_products.length > 0 && (
@@ -55,10 +64,25 @@ export default function SupplementDetail() {
                 <Badge label={STRENGTH_LABEL[o.strength]} treatment={STRENGTH_STYLE[o.strength]} prefix="Research evidence strength" />
                 <Text variant="small">{o.summary}</Text>
                 {o.applicability_note ? <Text variant="caption" muted>Applicability: {o.applicability_note}</Text> : null}
+                <FollowButton request={{ target_type: "benefit_claim", benefit: o.outcome, supplement_slug: p.slug }} label="Follow this benefit" unfollowLabel="Following this benefit (tap to unfollow)" />
                 {refs.map((r) => <CitationLink key={r.id} c={r} />)}
               </Card>
             );
           })}
+      </Section>
+
+      <Section title="Assessment history">
+        {histError ? <Notice tone="warn">{histError}</Notice> : !history ? <Loading /> : history.length === 0
+          ? <Text variant="small" muted>No published assessment versions yet. Assessments change only after a human reviewer approves an update.</Text>
+          : history.map((h) => (
+            <Card key={h.id}>
+              <Text variant="label">{h.outcome} · version {h.version}</Text>
+              <Badge label={STRENGTH_LABEL[h.strength]} treatment={STRENGTH_STYLE[h.strength]} />
+              <Text variant="small">{h.summary}</Text>
+              <Text variant="caption" muted>{h.status} · {h.approved_at ? `approved ${fmtDate(h.approved_at)}` : `created ${fmtDate(h.created_at)}`} · drafted by {h.created_by === "ai" ? "AI" : "a reviewer"}</Text>
+              {h.reviewer_note ? <Text variant="caption" muted>Reviewer note: {h.reviewer_note}</Text> : null}
+            </Card>
+          ))}
       </Section>
 
       {p.safety_concerns.length > 0 && <Section title="Safety concerns"><Bullets items={p.safety_concerns} /></Section>}

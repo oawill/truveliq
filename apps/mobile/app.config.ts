@@ -25,11 +25,14 @@ const config: ExpoConfig = {
     "expo-sharing",
     "expo-font",
     "expo-image-picker",
+    ["expo-notifications", { color: "#0F8F7E" }],
   ],
   experiments: { typedRoutes: false },
   extra: {
     // Public (EXPO_PUBLIC_*) values are inlined at build time; listed here for visibility only.
     apiUrl: process.env.EXPO_PUBLIC_API_URL,
+    // Required for Expo push tokens (create with `eas init`).
+    eas: process.env.EXPO_PUBLIC_EAS_PROJECT_ID ? { projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID } : undefined,
   },
 };
 

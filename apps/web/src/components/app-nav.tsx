@@ -6,6 +6,8 @@ import { cn } from "@truvexa/ui";
 const LINKS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/check", label: "Check a claim" },
+  { href: "/evidence-watch", label: "Evidence Watch" },
+  { href: "/notifications", label: "Notifications" },
   { href: "/history", label: "History" },
   { href: "/saved", label: "Saved" },
   { href: "/verify-doctor", label: "Doctor check" },

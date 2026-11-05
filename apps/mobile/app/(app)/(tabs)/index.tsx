@@ -53,7 +53,15 @@ export default function Home() {
         <Button title="Explore Supplements" icon="leaf" onPress={() => router.push("/supplements")} />
         <Button title="Share Your Experience" variant="secondary" icon="create" onPress={() => router.push("/share")} />
       </Card>
-      <Button title="Saved reports" variant="ghost" icon="bookmark" onPress={() => router.push("/saved")} />
+      <Card tint>
+        <Text variant="heading" accessibilityRole="header">Evidence Watch</Text>
+        <Text variant="small" muted>Follow supplements and claims, and see official safety alerts and new research.</Text>
+        <Button title="Open Evidence Watch" icon="eye" onPress={() => router.push("/watch")} />
+      </Card>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <Button style={{ flex: 1 }} title="History" variant="secondary" icon="time" onPress={() => router.push("/history")} />
+        <Button style={{ flex: 1 }} title="Saved" variant="secondary" icon="bookmark" onPress={() => router.push("/saved")} />
+      </View>
       <Section title="Recent analyses">
         {recents.loading ? <Loading /> : recents.error ? <Notice tone="error">{recents.error}</Notice>
           : recents.items.length === 0 ? <Text muted>Nothing yet. Paste a link above to get started.</Text>

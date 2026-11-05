@@ -102,6 +102,8 @@ export interface Experience {
   author_display: string; // "Anonymous" unless user opted in to a display name
   created_at: string;
   evidence_note: EvidenceNote | null;
+  /** True when the owner has added follow-ups (see /community/experiences/{id}/revisions). */
+  has_follow_ups: boolean;
   /** Always present on public items: a story is not evidence. */
   testimonial_notice: string;
 }

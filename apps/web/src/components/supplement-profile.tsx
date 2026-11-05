@@ -5,6 +5,8 @@ import type { SupplementProfile } from "@truvexa/shared";
 import { TruvexaApiError } from "@truvexa/shared";
 import { Button } from "@truvexa/ui";
 import { api, useAsync } from "@/lib/api";
+import { FollowButton } from "./follow-button";
+import { AssessmentRow } from "./watch-bits";
 import { STRENGTH_DEFINITION, STRENGTH_LABEL } from "@/lib/community";
 import { fmtDate } from "@/lib/format";
 import { AiLabel, CommunitySummaryView, StrengthBadge } from "./community-bits";
@@ -40,6 +42,7 @@ function Profile({ p }: { p: SupplementProfile }) {
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild variant="destructive" size="sm"><Link href={`/community/safety?supplement=${encodeURIComponent(p.slug)}`}><ShieldAlert className="h-4 w-4" aria-hidden />Report a safety concern</Link></Button>
+          <FollowButton req={{ target_type: "ingredient", supplement_slug: p.slug }} label={p.name} size="default" next={`/supplements/${p.slug}`} />
           <Button asChild variant="outline" size="sm"><Link href={`/community/share?supplement=${encodeURIComponent(p.name)}`}>Share your experience</Link></Button>
           <Button asChild variant="outline" size="sm"><Link href={`/community?supplement=${encodeURIComponent(p.slug)}`}>Read community experiences</Link></Button>
         </div>
@@ -61,7 +64,7 @@ function Profile({ p }: { p: SupplementProfile }) {
         ) : p.evidence_by_outcome.length === 0 ? <p className="text-sm text-navy-700">The review found no outcome-specific evidence to summarise.</p> : (
           <ul className="space-y-3">{p.evidence_by_outcome.map((o, i) => (
             <li key={i} className="rounded-xl border border-navy-100 p-4">
-              <div className="flex flex-wrap items-center gap-2"><span className="font-semibold text-navy-900">{o.outcome}</span><StrengthBadge value={o.strength} /></div>
+              <div className="flex flex-wrap items-center gap-2"><span className="font-semibold text-navy-900">{o.outcome}</span><StrengthBadge value={o.strength} /><FollowButton req={{ target_type: "benefit_claim", benefit: o.outcome, supplement_slug: p.slug }} label={`${o.outcome} (benefit)`} next={`/supplements/${p.slug}`} /></div>
               <p className="mt-1 text-xs text-navy-600">{STRENGTH_LABEL[o.strength]}: {STRENGTH_DEFINITION[o.strength]} This describes research quality, not whether any person’s experience is true.</p>
               <p className="mt-2 text-sm text-navy-800">{o.summary}</p>
               {o.applicability_note && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-950"><span className="font-semibold">Applicability:</span> {o.applicability_note}</p>}
@@ -77,6 +80,8 @@ function Profile({ p }: { p: SupplementProfile }) {
         <div><h3 className="text-sm font-semibold text-navy-900">Regulatory warnings</h3><Bullets items={p.regulatory_warnings} empty={reviewed ? "None recorded in the evidence review." : "Not reviewed yet."} /></div>
       </Sec>
 
+      <Sec id="hist" title="Evidence assessment history"><AssessmentHistory slug={p.slug} /></Sec>
+
       <Sec id="comm" title="What people report (community)"><CommunitySummaryView c={p.community} /></Sec>
 
       <Sec id="cites" title={`Citations (${p.citations.length})`}>
@@ -86,4 +91,12 @@ function Profile({ p }: { p: SupplementProfile }) {
       {p.limitations.length > 0 && <Sec id="lim" title="Limitations"><Bullets items={p.limitations} empty="" /></Sec>}
     </div>
   );
+}
+
+function AssessmentHistory({ slug }: { slug: string }) {
+  const { data, error, loading, reload } = useAsync(() => api.assessmentHistory(slug), [slug]);
+  if (loading) return <Loading />;
+  if (error) return <ErrorBox error={error} onRetry={reload} />;
+  if (!data || data.length === 0) return <p className="text-sm text-navy-700">No published assessment versions yet. When new research leads to a reviewed change, each version will be listed here with its date, trigger and reviewer note.</p>;
+  return <ul className="space-y-3">{[...data].sort((a, b) => b.version - a.version).map((v) => <AssessmentRow key={v.id} v={v} />)}</ul>;
 }

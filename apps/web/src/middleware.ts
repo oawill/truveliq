@@ -5,7 +5,7 @@ import { DEV_AUTH_ENABLED, DEV_COOKIE, HAS_SUPABASE, SUPABASE_ANON_KEY, SUPABASE
 const PROTECTED = [
   "/check", "/analyzing", "/report", "/dashboard", "/history", "/saved",
   "/verify-doctor", "/supplements/check", "/settings", "/admin",
-  "/community/share", "/community/my-stories",
+  "/community/share", "/community/my-stories", "/evidence-watch", "/notifications",
 ];
 
 export async function middleware(req: NextRequest) {

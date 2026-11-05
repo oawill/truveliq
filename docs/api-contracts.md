@@ -98,3 +98,41 @@ Types: `packages/shared/src/community.ts`. The Phase 1 supplement *checker* stay
 * `POST /supplements/{slug}/refresh-evidence` returns `{id, status, message, retrieved_count, ai_provider, created_at, profile}`; status is `completed | no_ai | no_records | retrieval_failed | evaluation_failed`.
 * `GET /community/safety-guidance?country=&severity=` (severity optional; `serious`/`life_threatening` returns urgent-care wording).
 * Moderation `POST /admin/community/experiences/{id}/moderate` `{action: approve|reject|remove|restore, note}` returns `ModerationQueueItem`; `restore` returns an item to the status it had before removal/rejection.
+
+---
+# Phase 3 — Evidence Watch (all under `/api/v1`)
+Types: `packages/shared/src/watch.ts`. Auth required unless stated.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | /watch/dashboard | `WatchDashboard` |
+| GET/POST | /watch/subscriptions | list / `FollowRequest` → `WatchSubscription` (idempotent per target) |
+| DELETE | /watch/subscriptions/{id} | unfollow, 204, owner only |
+| GET | /watch/updates?q=&source=&change_type=&supplement=&followed_only=&sort=&cursor= | `Paginated<ResearchUpdate>`; excludes duplicates |
+| GET | /watch/alerts?q=&supplement=&followed_only=&status=&sort=&cursor= | `Paginated<SafetyAlert>`; public read allowed (no auth) for alerts, but `followed_only` needs auth |
+| GET | /watch/alerts/{id} | `SafetyAlert` |
+| GET | /watch/sources | public. `SourceMonitorStatus[]` — status `connected` ONLY after a real successful run |
+| GET | /supplements/{slug}/assessment-history | public. Published `AssessmentVersion[]` (versioned history); staff also see drafts via admin |
+| GET | /notifications?unread=&cursor= | `Paginated<Notification>` |
+| POST | /notifications/{id}/read, /notifications/read-all | 204 |
+| GET/PUT | /notifications/preferences | `WatchNotificationPreferences` (per category: in_app, email frequency, push) |
+| POST/DELETE | /notifications/push-tokens(/{token}) | Expo push token registration |
+| POST | /community/experiences/{id}/follow-ups | owner only. `ExperienceFollowUpInput` → `ExperienceRevision`. Original preserved (revision 0). Follow-ups are screened like new content. |
+| GET | /community/experiences/{id}/revisions | owner: all; public: only for published experiences, screened-published revisions |
+| Admin | GET /admin/watch/ingestion-runs, POST /admin/watch/ingest/{source}, GET /admin/watch/assessment-reviews, POST /admin/watch/assessment-reviews/{id}/decision (`ReviewDecisionInput`, reviewer/admin, note required), POST /admin/watch/alerts/{id}/status, GET /admin/watch/deliveries | writes audit_logs |
+| Cron | POST /internal/cron/{job} (jobs: ingest, match, digest-daily, digest-weekly, deliver, expire-alerts) | header `X-Cron-Secret` == `CRON_SECRET`; not user-callable |
+
+## Phase 3 invariants
+- A new publication NEVER changes a published classification. It creates a `ResearchUpdate` and, when material, a `draft`/`pending_clinical_review` `AssessmentVersion`; only reviewer approval publishes it (previous version → `superseded`).
+- Never claim a source is monitored unless a real run succeeded; otherwise `pending`/`error` with the reason.
+- Safety alerts: conservative matching; `possible_name_match` is shown as unverified. Safety alerts are prioritized above research in every list/digest/notification ordering.
+- Notifications: dedupe key per (user, category, target); per-category opt-out and frequency respected; safety alerts may be immediate; research defaults to weekly digest; every delivery attempt logged with status; never claim delivery without a provider confirmation.
+- Follow-ups never reinterpret an outcome as causation.
+
+## Phase 3 backend notes (apps/api)
+* Extra endpoints: `GET /watch/updates/{id}` -> `ResearchUpdate`; `GET /watch/alerts?authority=&jurisdiction=` (substring / exact ISO filters; default `status=active`, `status=all` allowed; `sort=newest|confidence`); `GET /notifications/unread-count` -> `{count}`; `GET /community/experiences/{id}/revisions` is public for published experiences (owner sees all, incl. held follow-ups). Public `Experience` has `has_follow_ups: boolean`.
+* `POST /watch/subscriptions`: `ingredient|product` need `supplement_slug` (404 if unknown); `benefit_claim` needs `benefit` (optional `supplement_slug`); `analyzed_claim` needs an owned `analysis_id` (optional `claim_id`). Idempotent per target.
+* Admin: `GET /admin/watch/assessment-reviews[?status=]` -> `AssessmentVersion[]` (default `pending_clinical_review`; the current published version is resolvable via `GET /supplements/{slug}/assessment-history` by slug+outcome); `POST .../{id}/decision` `{decision: "approve"|"reject", note}` (note required, reviewer/admin); `POST /admin/watch/alerts/{id}/status` `{status, note?}` (admin); `GET /admin/watch/ingestion-runs` -> array `{id, source, status, attempt, triggered_by, started_at, finished_at, items_fetched, items_new, items_duplicate, items_skipped, error, cursor_before, cursor_after}`; `POST /admin/watch/ingest/{source}`; `GET /admin/watch/deliveries[?status=]` -> array `{id, notification_id, user_id, channel, status, frequency, attempts, attempted_at, next_attempt_at, error, provider_response}`. Delivery status values: `sent | failed | skipped_opt_out | skipped_not_configured | deduped | pending`.
+* Cron: `POST /api/v1/internal/cron/{job}` (also `/internal/cron/{job}`), header `X-Cron-Secret`; 404 when `CRON_SECRET` is unset, 403 on mismatch.
+* Follow-up errors: 422 `dangerous_advice`, 404 for non-owners, 403 if removed by moderators. `ExperienceRevision.notice` carries the personal-report notice (plus a pointer to `/community/safety-guidance` when `new_side_effects` is set).
+* Rate limits: `watch_actions_per_hour_user` on follow/unfollow/preferences/tokens/read-all, 20/hour on follow-ups.
