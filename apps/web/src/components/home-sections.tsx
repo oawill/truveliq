@@ -43,7 +43,7 @@ export async function CommunityExperiences() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
           <Users className="mx-auto h-8 w-8 text-teal-800" aria-hidden />
-          <h2 id="community-title" className="mt-3 text-3xl font-bold tracking-tight text-navy-900">Real People. Real Experiences. Real Research.</h2>
+          <h2 id="community-title" className="mt-3 text-3xl font-bold tracking-tight text-navy-900">Latest community experiences</h2>
           <p className="mx-auto mt-2 max-w-2xl text-lg text-navy-700">Discover what people report about supplements and explore what independent scientific research actually shows.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg"><Link href="/supplements">Explore Supplements</Link></Button>
