@@ -1,0 +1,15 @@
+{
+  "name": "truvexa",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TRUVEXA — Question the Claim. Trust the Evidence. (Cicerah Technologies Limited)",
+  "workspaces": ["apps/web", "packages/*"],
+  "scripts": {
+    "dev:web": "npm run dev -w @truvexa/web",
+    "dev:mobile": "cd apps/mobile && npm run start",
+    "dev:api": "cd apps/api && ./run-dev.sh",
+    "build:web": "npm run build -w @truvexa/web",
+    "typecheck": "npm run typecheck -w @truvexa/shared && npm run typecheck -w @truvexa/web",
+    "gen:api-client": "node packages/shared/scripts/generate-client.mjs"
+  }
+}

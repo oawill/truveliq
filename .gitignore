@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+dist/
+build/
+.next/
+.expo/
+.idea/
+.vscode/
+*.db

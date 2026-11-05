@@ -1,0 +1,41 @@
+"""Wiring of long-lived services (kept on app.state.c so tests can swap pieces)."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, Optional
+
+from .adapters import PlatformAdapter, build_adapters
+from .ai import AIProvider, build_ai
+from .config import Settings
+from .evidence.hub import EvidenceHub, build_hub
+from .ratelimit import RateLimiter
+from .services.credentials import CredentialService, build_credential_service
+from .services.jobs import InProcessJobRunner, JobRunner
+from .services.pipeline import Pipeline
+from .services.supplements import SupplementService
+from .store import Store, build_store
+
+
+@dataclass
+class Container:
+    settings: Settings
+    store: Store
+    ai: AIProvider
+    hub: EvidenceHub
+    adapters: Dict[str, PlatformAdapter]
+    pipeline: Pipeline
+    runner: JobRunner
+    credentials: CredentialService
+    supplements: SupplementService
+    limiter: RateLimiter
+
+
+def build_container(settings: Settings, store: Optional[Store] = None, ai: Optional[AIProvider] = None,
+                    hub: Optional[EvidenceHub] = None, adapters: Optional[Dict[str, PlatformAdapter]] = None) -> Container:
+    store = store or build_store(settings)
+    ai = ai or build_ai(settings)
+    hub = hub or build_hub(settings, store)
+    adapters = adapters or build_adapters(settings)
+    pipeline = Pipeline(store, ai, hub, adapters, settings)
+    return Container(settings, store, ai, hub, adapters, pipeline, InProcessJobRunner(pipeline.run), build_credential_service(),
+                     SupplementService(ai, hub, settings), RateLimiter())

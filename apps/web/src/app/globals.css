@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-navy-900 antialiased; }
+  :focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: #0b1f3a; color: #fff; padding: 0.75rem 1rem; border-radius: 0 0 0.75rem 0;
+}
+.skip-link:focus { left: 0; }
+
+/* Print-to-PDF layout for reports */
+@media print {
+  .no-print, header, footer, nav { display: none !important; }
+  body { background: #fff; }
+  .print-area { max-width: 100% !important; padding: 0 !important; }
+  .print-card { box-shadow: none !important; break-inside: avoid; border-color: #c7d3e6 !important; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; }
+  details > *:not(summary) { display: block !important; }
+}
