@@ -50,7 +50,7 @@ export function HomeHero() {
         </div>
 
         <aside aria-labelledby="legend-h" className="mx-auto w-full max-w-sm lg:mx-0 lg:justify-self-end">
-          <div className="rounded-3xl border border-white/30 bg-[#0B1F3B]/50 p-4 shadow-2xl backdrop-blur-md lg:[transform:perspective(900px)_rotateY(-6deg)_rotateZ(1.5deg)]">
+          <div className="rounded-3xl border border-white/30 bg-[#0B1F3B]/70 p-4 shadow-2xl backdrop-blur-md lg:[transform:perspective(900px)_rotateY(-6deg)_rotateZ(1.5deg)]">
             <h2 id="legend-h" className="text-sm font-bold uppercase tracking-wide text-white">Claim classification legend</h2>
             <p className="mt-1 text-xs text-white">How Truveliq labels each claim. This is a legend, not a result.</p>
             <ul className="mt-3 space-y-2">

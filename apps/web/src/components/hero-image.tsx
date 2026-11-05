@@ -1,22 +1,38 @@
 import fs from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
 
 const EXTS = ["avif", "webp", "jpg", "jpeg", "png"];
 
 /**
  * Hero image slot. Drop a single file at `apps/web/public/images/hero.(avif|webp|jpg|jpeg|png)`
- * (landscape, subject on the right, about 1600x900) and it is shown behind the hero on wide screens.
+ * (portrait works best, subject centred; the supplied crop is 736x1012) and it is shown behind the hero on wide screens, faded at the edges.
  * When no file exists the hero falls back to the gradient and classification legend only.
  */
-export function HeroImage() {
+export async function HeroImage() {
   const dir = path.join(process.cwd(), "public", "images");
   const ext = EXTS.find((e) => fs.existsSync(path.join(dir, `hero.${e}`)));
   if (!ext) return null;
+  // Use the real aspect ratio so any dropped-in photo (portrait or landscape) is shown uncropped.
+  let ratio = 184 / 253;
+  try {
+    const m = await sharp(path.join(dir, `hero.${ext}`)).metadata();
+    if (m.width && m.height) ratio = m.width / m.height;
+  } catch {}
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-3/5 lg:block">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-y-0 right-[26%] hidden lg:block"
+      style={{
+        aspectRatio: String(ratio),
+        WebkitMaskImage: "linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 80%, transparent 100%)",
+        WebkitMaskComposite: "source-in",
+        maskImage: "linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, #000 80%, transparent 100%)",
+        maskComposite: "intersect",
+      }}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/images/hero.${ext}`} alt="" className="h-full w-full object-cover object-right" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3B] via-[#0B1F3B]/60 to-transparent" />
+      <img src={`/images/hero.${ext}`} alt="" className="h-full w-full object-cover object-top" />
     </div>
   );
 }
