@@ -18,7 +18,7 @@ from .watch.connectors.base import SourceConnector
 from .watch.ingest import IngestionService
 from .watch.notify import NotificationService
 from .services.credentials import CredentialService, build_credential_service
-from .services.jobs import InProcessJobRunner, JobRunner
+from .services.jobs import InlineJobRunner, InProcessJobRunner, JobRunner
 from .services.pipeline import Pipeline
 from .services.supplements import SupplementService
 from .store import Store, build_store
@@ -51,7 +51,8 @@ def build_container(settings: Settings, store: Optional[Store] = None, ai: Optio
     hub = hub or build_hub(settings, store)
     adapters = adapters or build_adapters(settings)
     pipeline = Pipeline(store, ai, hub, adapters, settings)
-    return Container(settings, store, ai, hub, adapters, pipeline, InProcessJobRunner(pipeline.run), build_credential_service(),
+    runner = InlineJobRunner(pipeline.run) if settings.inline_jobs else InProcessJobRunner(pipeline.run)
+    return Container(settings, store, ai, hub, adapters, pipeline, runner, build_credential_service(),
                      SupplementService(ai, hub, settings), RateLimiter(),
                      EvidenceMatcher(store, ai, hub, settings), build_blobs(settings),
                      IngestionService(store, connectors if connectors is not None else build_connectors(settings), settings), WatchEngine(store, ai, settings),

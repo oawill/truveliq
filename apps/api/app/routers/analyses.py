@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import secrets
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Request, Response
@@ -44,6 +45,19 @@ def _new_job(c, user: CurrentUser, url: str, platform: Optional[str], kind: str,
     return row
 
 
+def _fail_if_stale(c, row: dict) -> dict:
+    """Inline mode only: a job still active well past the request limit was killed by the host."""
+    if row["status"] not in ("queued", "ingesting", "extracting", "retrieving", "evaluating"):
+        return row
+    updated = datetime.fromisoformat(str(row["updated_at"]).replace("Z", "+00:00"))
+    if datetime.now(timezone.utc) - updated < timedelta(minutes=10):
+        return row
+    return c.store.update("analysis_jobs", row["id"], {
+        "status": "failed", "error_code": "internal", "updated_at": now_iso(),
+        "error_message": "The analysis took too long and was stopped. Try a shorter transcript.",
+        "stage_message": "The analysis took too long and was stopped. Try a shorter transcript."})
+
+
 def _check_transcript_size(c, text: Optional[str]) -> None:
     if text is not None and len(text) > c.settings.max_transcript_chars:
         raise ApiError(413, "payload_too_large", f"Transcript is too long (max {c.settings.max_transcript_chars} characters).")
@@ -78,7 +92,10 @@ def list_analyses(request: Request, cursor: Optional[str] = None, user: CurrentU
 @router.get("/analyses/{aid}/status", response_model=AnalysisJob)
 def get_analysis(aid: str, request: Request, user: CurrentUser = Depends(get_user)):
     c = C(request)
-    return job_from_row(own_analysis(c, user.id, aid), saved_ids_for(c.store, user.id))
+    row = own_analysis(c, user.id, aid)
+    if c.settings.inline_jobs:
+        row = _fail_if_stale(c, row)
+    return job_from_row(row, saved_ids_for(c.store, user.id))
 
 
 @router.get("/analyses/{aid}/report", response_model=Report)

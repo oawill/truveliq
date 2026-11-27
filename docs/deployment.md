@@ -2,7 +2,7 @@
 
 ## Supabase
 1. Create a project. Apply `supabase/migrations/*.sql` (`supabase db push`). The migration enables `pgcrypto` and `vector`, creates tables, RLS, the signup trigger, `has_role()`, `get_shared_report(token)`, and private buckets `uploads` / `label-images`. (It has not been executed against a live database in this repo's CI; run it in a staging project first.)
-2. Auth: enable email (and providers you need). New projects sign tokens with asymmetric keys, verified from `SUPABASE_URL`; only legacy projects need `SUPABASE_JWT_SECRET`. Step-by-step: [go-live.md](go-live.md).
+2. Auth: enable email (and providers you need). New projects sign tokens with asymmetric keys, verified from `SUPABASE_URL`; only legacy projects need `SUPABASE_JWT_SECRET`. Step-by-step (current setup: API and web both on Vercel): [go-live.md](go-live.md).
 3. Create the first admin: sign up, then `update public.profiles set role='admin' where email='you@…';`.
 4. Optional: schedule `select public.purge_expired();` (pg_cron) to enforce `retain_until`.
 

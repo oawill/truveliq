@@ -30,6 +30,10 @@ def _s(name: str, default: str = "") -> str:
     return (os.environ.get(name, "") or default).strip()
 
 
+def _on_vercel() -> bool:
+    return bool(_s("VERCEL") or _s("VERCEL_ENV"))
+
+
 @dataclass
 class Settings:
     env: str = "development"
@@ -64,6 +68,8 @@ class Settings:
     cron_secret: str = ""
     site_url: str = "http://localhost:3000"
     scheduler_enabled: bool = False
+    # Serverless hosts freeze the process after the response, so jobs must finish inside the request.
+    inline_jobs: bool = False
     resend_api_key: str = ""
     email_from: str = ""
     expo_access_token: str = ""
@@ -97,7 +103,8 @@ class Settings:
         _load_env()
         origins = [o.strip() for o in _s("CORS_ORIGINS", "http://localhost:3000,http://localhost:8081").split(",") if o.strip()]
         return cls(
-            env=(_s("TRUVELIQ_ENV") or _s("TRUVEXA_ENV", "development")).lower(),  # TRUVELIQ_ENV wins; TRUVEXA_ENV still supported
+            # A hosted (Vercel) deployment is ALWAYS production, so dev sign-in can never be reachable there.
+            env="production" if _on_vercel() else (_s("TRUVELIQ_ENV") or _s("TRUVEXA_ENV", "development")).lower(),  # TRUVELIQ_ENV wins
             supabase_url=_s("SUPABASE_URL").rstrip("/"),
             supabase_service_role_key=_s("SUPABASE_SERVICE_ROLE_KEY"),
             supabase_jwt_secret=_s("SUPABASE_JWT_SECRET"),
@@ -119,6 +126,7 @@ class Settings:
             cron_secret=_s("CRON_SECRET"),
             site_url=_s("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").rstrip("/"),
             scheduler_enabled=_s("SCHEDULER_ENABLED").lower() == "true",
+            inline_jobs=_s("INLINE_JOBS").lower() == "true" or _on_vercel(),
             resend_api_key=_s("RESEND_API_KEY"),
             email_from=_s("EMAIL_FROM"),
             expo_access_token=_s("EXPO_ACCESS_TOKEN"),

@@ -1,4 +1,4 @@
-# Go live: Supabase + Render + Vercel
+# Go live: Supabase + Vercel
 
 You create the accounts and type the keys. Never paste secret keys into chat or commit them.
 
@@ -18,22 +18,43 @@ You create the accounts and type the keys. Never paste secret keys into chat or 
 
 Supabase's built-in email sender is heavily rate limited. Configure custom SMTP before inviting users.
 
-## 2. Render (API)
-1. render.com → **New → Blueprint** → select the GitHub repository. It reads `render.yaml`.
-2. Fill in `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (the secret key), `ANTHROPIC_API_KEY`, `NCBI_EMAIL`.
-3. Deploy, then open `https://<service>.onrender.com/api/v1/health` — it should return `"status":"ok"`.
-
-## 3. Vercel (website)
-In the `truvexa-web` project → **Settings → Environment Variables** (Production):
+## 2. API on Vercel (project `truveliq-api`, already created)
+In **truveliq-api → Settings → Environment Variables** (Production), add (mark keys as Sensitive):
 
 | Name | Value |
 |---|---|
-| `NEXT_PUBLIC_API_URL` | the Render URL, no trailing slash |
+| `SUPABASE_URL` | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret / service_role key |
+| `ANTHROPIC_API_KEY` | your Anthropic key |
+| `NCBI_EMAIL` | contact email sent to PubMed |
+| `SUPABASE_JWT_SECRET` | only for legacy projects that sign with a shared secret |
+
+Already set: `TRUVEXA_ENV`, `CORS_ORIGINS`, `NEXT_PUBLIC_SITE_URL`, `AI_PROVIDER`, `CRON_SECRET`.
+
+Deploy (from the repository folder) and check:
+```bash
+cd apps/api && npx vercel@latest --prod
+curl https://truveliq-api.vercel.app/api/v1/health
+```
+Until the Supabase variables are set, the API deliberately returns 500 rather than running without sign-in.
+Deploys are manual: Git auto-deploy is disconnected for this project.
+
+### Limits of running on Vercel
+- An analysis runs inside the request (about 4–5 minutes maximum). Longer jobs are marked failed.
+- Rate limits are per function instance, so they are weaker than on a single server.
+- Request bodies are limited to 4.5 MB, so large label images are rejected.
+- Scheduled monitoring is not set up, and a full ingest can exceed the time limit.
+- Vercel's Hobby plan is for non-commercial use; check your team's plan before launch.
+
+## 3. Website on Vercel (project `truvexa-web`)
+`NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL` are already set. Add:
+
+| Name | Value |
+|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | publishable / anon key |
-| `NEXT_PUBLIC_SITE_URL` | `https://truvexa-web.vercel.app` |
 
-Do **not** set `NEXT_PUBLIC_DEV_AUTH`. Redeploy: `npx vercel@latest --prod`
+Do **not** set `NEXT_PUBLIC_DEV_AUTH`. Redeploy from the repository root: `npx vercel@latest --prod`
 
 ## 4. First admin
 Sign up on the website, then in the Supabase SQL Editor:

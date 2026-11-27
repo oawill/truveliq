@@ -68,6 +68,8 @@ def create_app(settings: Optional[Settings] = None, container: Optional[Containe
 
 def _recover(c: Container) -> None:
     """Re-enqueue jobs interrupted by a restart."""
+    if c.settings.inline_jobs:
+        return  # re-running jobs during startup would block the event loop; stale jobs are failed on read
     try:
         for st in ("queued", "ingesting", "extracting", "retrieving", "evaluating"):
             for a in c.store.find("analysis_jobs", {"status": st}, limit=100):
