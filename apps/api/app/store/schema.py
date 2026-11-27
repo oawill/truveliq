@@ -51,7 +51,7 @@ TABLES: Dict[str, List[str]] = {
     "reviewer_actions": ["id", "review_request_id", "analysis_id", "claim_id", "reviewer_id", "action", "note", "before_state",
                          "after_state", "created_at"],
     "audit_logs": ["id", "actor_id", "actor_email", "action", "target_type", "target_id", "before_state", "after_state", "ip", "created_at"],
-    "evidence_sources": ["id", "name", "kind", "homepage", "status", "last_checked_at", "latency_ms", "note"],
+    "evidence_sources": ["id", "created_at", "name", "kind", "homepage", "status", "last_checked_at", "latency_ms", "note"],
     "usage_events": ["id", "user_id", "kind", "meta", "created_at"] + _RET,
     "subscriptions": ["id", "user_id", "plan", "status", "provider", "provider_ref", "current_period_end", "created_at", "updated_at"],
     # ---- Phase 2: Community Evidence Network ----
@@ -77,7 +77,7 @@ TABLES: Dict[str, List[str]] = {
     # ---- Phase 3: Evidence Watch ----
     "evidence_watch_subscriptions": ["id", "user_id", "target_type", "target_key", "label", "supplement_slug", "benefit", "analysis_id", "claim_id",
                                      "created_at", "last_checked_at", "last_seen_at", "retain_until", "deleted_at"],
-    "research_ingestion_runs": ["id", "source", "status", "attempt", "triggered_by", "started_at", "finished_at", "cursor_before", "cursor_after",
+    "research_ingestion_runs": ["id", "created_at", "source", "status", "attempt", "triggered_by", "started_at", "finished_at", "cursor_before", "cursor_after",
                                 "queries", "items_fetched", "items_new", "items_duplicate", "items_skipped", "error", "message", "retain_until"],
     "research_updates": ["id", "source", "source_id", "title", "authors_or_org", "published_date", "doi", "url", "url_norm", "title_hash",
                          "study_type", "population", "sample_size", "abstract", "matched_supplement_slugs", "change_type", "note", "retrieved_at",
@@ -89,7 +89,7 @@ TABLES: Dict[str, List[str]] = {
                                  "notice_url", "product_names", "ingredients", "affected_product_details", "matched_supplement_slugs",
                                  "match_confidence", "status", "status_note", "superseded_by", "retrieved_at", "provenance", "notified",
                                  "created_at", "updated_at", "retain_until"],
-    "notification_preferences": ["id", "user_id", "categories", "timezone", "updated_at"],
+    "notification_preferences": ["id", "created_at", "user_id", "categories", "timezone", "updated_at"],
     "notifications": ["id", "user_id", "category", "title", "body", "deep_link", "dedupe_key", "in_app", "read_at", "created_at", "retain_until", "deleted_at"],
     "notification_deliveries": ["id", "notification_id", "user_id", "channel", "status", "frequency", "attempts", "next_attempt_at", "provider_response",
                                 "error", "digest_key", "created_at", "updated_at"],

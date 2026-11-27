@@ -133,8 +133,8 @@ class Settings:
         if self.env not in ("development", "production", "test"):
             warnings.append("TRUVELIQ_ENV / TRUVEXA_ENV should be 'development' or 'production'.")
         if self.is_production:
-            if not self.supabase_jwt_secret:
-                raise RuntimeError("SUPABASE_JWT_SECRET is required when TRUVELIQ_ENV/TRUVEXA_ENV=production.")
+            if not (self.supabase_jwt_secret or self.supabase_url):
+                raise RuntimeError("Set SUPABASE_URL (JWT signing keys) or SUPABASE_JWT_SECRET (legacy) when TRUVELIQ_ENV/TRUVEXA_ENV=production.")
             if not self.use_supabase:
                 raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required in production.")
         return warnings

@@ -1,0 +1,24 @@
+# Render Blueprint for the Truveliq API (docs/go-live.md).
+# Run ONE instance: the job runner and rate limiter are in-process.
+services:
+  - type: web
+    name: truveliq-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: ./apps/api
+    # The free plan sleeps when idle, which pauses background jobs. Use a paid plan for real users.
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeploy: false
+    envVars:
+      - { key: TRUVEXA_ENV, value: production }
+      - { key: CORS_ORIGINS, value: "https://truvexa-web.vercel.app" }
+      - { key: NEXT_PUBLIC_SITE_URL, value: "https://truvexa-web.vercel.app" }
+      - { key: AI_PROVIDER, value: anthropic }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_SERVICE_ROLE_KEY, sync: false }
+      # Only for projects still using the legacy shared JWT secret; otherwise leave empty.
+      - { key: SUPABASE_JWT_SECRET, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: NCBI_EMAIL, sync: false }
+      - { key: CRON_SECRET, generateValue: true }

@@ -1,10 +1,10 @@
-"""Authentication: Supabase JWT (HS256). Dev bearer `dev:<email>` ONLY when TRUVEXA_ENV=development."""
+"""Authentication: Supabase JWT (ES256/RS256 via the project JWKS, or legacy HS256 secret). Dev bearer `dev:<email>` ONLY when TRUVEXA_ENV=development."""
 from __future__ import annotations
 
 import re
 import uuid
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Dict, Optional
 
 import jwt
 from fastapi import Depends, Request
@@ -24,6 +24,27 @@ class CurrentUser:
     role: str
     plan: str
     row: Row
+
+
+_JWKS: Dict[str, jwt.PyJWKClient] = {}
+
+
+def _decode_supabase(settings: Settings, token: str) -> Dict[str, Any]:
+    """Pick the verification key from the token's algorithm. The two paths never share a key,
+    and the JWKS URL comes only from server configuration (never from the token)."""
+    alg = jwt.get_unverified_header(token).get("alg")
+    if alg in ("ES256", "RS256") and settings.supabase_url:
+        url = f"{settings.supabase_url}/auth/v1/.well-known/jwks.json"
+        client = _JWKS.get(url)
+        if client is None:
+            client = _JWKS[url] = jwt.PyJWKClient(url, cache_keys=True, timeout=10)
+        key = client.get_signing_key_from_jwt(token).key
+        return jwt.decode(token, key, algorithms=[alg], audience="authenticated",
+                          issuer=f"{settings.supabase_url}/auth/v1", options={"require": ["exp", "sub"]})
+    if alg == "HS256" and settings.supabase_jwt_secret:
+        return jwt.decode(token, settings.supabase_jwt_secret, algorithms=["HS256"], audience="authenticated",
+                          options={"require": ["exp", "sub"]})
+    raise jwt.InvalidAlgorithmError("Unsupported token algorithm for this configuration.")
 
 
 def _bearer(request: Request) -> Optional[str]:
@@ -60,11 +81,10 @@ def authenticate(settings: Settings, store: Store, token: Optional[str]) -> Curr
         role = "admin" if re.search(r"\+admin@", email) else "user"
         row = ensure_profile(store, uid, email, role)
     else:
-        if not settings.supabase_jwt_secret:
+        if not (settings.supabase_jwt_secret or settings.supabase_url):
             raise ApiError(401, "unauthorized", "Authentication is not configured.")
         try:
-            claims = jwt.decode(token, settings.supabase_jwt_secret, algorithms=["HS256"], audience="authenticated",
-                                options={"require": ["exp", "sub"]})
+            claims = _decode_supabase(settings, token)
         except jwt.PyJWTError:
             raise ApiError(401, "unauthorized", "Invalid or expired token.")
         uid, email = claims["sub"], (claims.get("email") or "")
